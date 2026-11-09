@@ -1,0 +1,50 @@
+{
+  "title": "Vorlagen",
+  "intro": "Quizze, die die Quizleitungen dieser Instanz als Vorlagen anbieten. Wer eine übernimmt, erhält eine unabhängige Kopie in der eigenen Sammlung — frei umzubenennen, zu kürzen und zu präsentieren. Danach wird nichts mehr übertragen.",
+  "emptyTitle": "Noch keine Vorlagen",
+  "empty": "Auf dieser Instanz wurde noch keine Vorlage angeboten. Bieten Sie eine aus einem Quiz an, das als „bereit“ markiert ist.",
+  "withdraw": "Zurückziehen",
+  "questionCount_one": "{{count}} Frage",
+  "questionCount_other": "{{count}} Fragen",
+  "takeFailed": "Diese Vorlage konnte nicht kopiert werden.",
+  "withdrawFailed": "Diese Vorlage konnte nicht zurückgezogen werden.",
+  "withdrawConfirm": {
+    "title": "Diese Vorlage zurückziehen?",
+    "description": "Sie verschwindet aus dem Katalog, sodass niemand sie erneut übernimmt. Bereits übernommene Kopien gehören ihren Besitzern und bleiben unberührt."
+  },
+  "share": "Als Vorlage anbieten",
+  "shareConfirm": {
+    "title": "Dieses Quiz als Vorlage anbieten?",
+    "description": "Eine Kopie kommt in den Katalog dieser Instanz. Andere Quizleitungen übernehmen ihre eigene Kopie und ändern sie nach Belieben; Ihr Quiz wird dadurch nie verändert. Ein erneutes Anbieten ersetzt den Eintrag, und das Zurückziehen entfernt nie die bereits übernommenen Kopien."
+  },
+  "shared": "Als Vorlage angeboten (Revision {{n}}).",
+  "shareFailed": "Dieses Quiz konnte nicht als Vorlage angeboten werden.",
+  "search": "Vorlage suchen",
+  "sortBy": "Sortieren nach",
+  "sortRecent": "Zuletzt angeboten",
+  "sortTitle": "Titel (A–Z)",
+  "sortQuestions": "Meiste Fragen",
+  "templateCount_one": "{{count}} Vorlage",
+  "templateCount_other": "{{count}} Vorlagen",
+  "noMatch": "Keine Vorlage passt zu dieser Suche.",
+  "sharedBy": "angeboten von {{name}} am {{date}}",
+  "backToCatalogue": "Zurück zu den Vorlagen",
+  "slideCount_one": "{{count}} Folie",
+  "slideCount_other": "{{count}} Folien",
+  "licence": "Lizenz {{name}}",
+  "notFound": "Diese Vorlage ist nicht mehr im Katalog.",
+  "takeNeedsHost": "Ein Quiz aus einer Vorlage zu erstellen ist Sache der Quizleitung.",
+  "createFrom": "Quiz daraus erstellen",
+  "unreadable": "Diese Vorlage kann nicht vollständig gelesen werden: Eine Kopie würde abgelehnt ({{where}}).",
+  "unreadableItem": "Element {{n}}",
+  "unreadableManifest": "ihr Manifest",
+  "more": "Weitere Aktionen",
+  "community": {
+    "title": "Community-Quizze",
+    "intro": "Von anderen Autorinnen und Autoren veröffentlichte Quizze. Prüfen Sie Quelle, Lizenz und Antworten, bevor Sie eine unabhängige Kopie übernehmen.",
+    "empty": "Der Community-Katalog ist leer.",
+    "unavailable": "Einige Quellen konnten nicht geladen werden. Bitte später erneut versuchen.",
+    "source": "Quelle: {{source}}",
+    "report": "Problem melden"
+  }
+}

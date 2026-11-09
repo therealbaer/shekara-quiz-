@@ -1,0 +1,15 @@
+**/dist/**
+**/node_modules/**
+**/coverage/**
+pnpm-lock.yaml
+# Artefacts générés (Orval / OpenAPI) — formatés par leur générateur, pas par Prettier
+apps/backend/openapi/**
+apps/frontend/src/api/generated/**
+schema/**
+# Sample bundles: quiz.json and sources.json are rewritten by tools/sample-media
+apps/backend/samples/**
+# Documentation rédigée à la main (tableaux ASCII / wireframes) — ne pas reformater
+**/*.md
+# Translations in progress on Weblate, kept byte for byte as Weblate writes them
+# (4-space JSON) so its rebases stay clean, until it writes 2-space JSON.
+apps/frontend/src/i18n/locales/et/**

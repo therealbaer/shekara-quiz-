@@ -1,0 +1,601 @@
+{
+  "loading": "Loading…",
+  "notFound": "Quiz not found.",
+  "questionType": {
+    "single_choice": "Multiple choice (single answer)",
+    "multiple_choice": "Multiple choice (multiple answers)",
+    "true_false": "True / False",
+    "text_input": "Text input",
+    "numeric": "Numeric",
+    "ordering": "Reorder",
+    "poll": "Poll",
+    "image_choice": "Image choice"
+  },
+  "header": {
+    "history": "History",
+    "deleteQuiz": "Delete quiz",
+    "preview": "Preview",
+    "export": "Export",
+    "exportError": "Could not export the quiz.",
+    "more": "More"
+  },
+  "settings": {
+    "title": "Settings",
+    "titleLabel": "Title",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Description (optional)…",
+    "save": "Save",
+    "soundLegend": "Audio",
+    "soundSummary": "{{lufs}} LUFS · {{target}} · {{tail}} s pause",
+    "mediaTailLabel": "Pause after a media",
+    "mediaTailHelp": "When a question’s audio or video lasts longer than its timer, the question is stretched to the end of the media plus this pause: nothing is cut mid-play.",
+    "seconds": "s",
+    "loudnessLabel": "Audio levelling",
+    "loudnessHelp": "The level every audio and video of the quiz is brought to at playback, so the volume stays the same from one question to the next. The files are not changed.",
+    "loudness": {
+      "14": "Loud (−14 LUFS, streaming)",
+      "16": "Balanced (−16 LUFS)",
+      "23": "Calm (−23 LUFS, broadcast)"
+    },
+    "audioTargetLabel": "Who hears the audio",
+    "audioTargetHelp": "Which devices play the audio and videos of the quiz. Participants on site see the projection: their phones stay silent unless \"Every device\" is chosen, which echoes if they share a space. A question can choose otherwise, and the host can change it for a session.",
+    "audioTarget": {
+      "projection": "Projection only",
+      "projection_remote": "Projection and remote participants",
+      "everyone": "Every device"
+    },
+    "sharingLegend": "Language & sharing",
+    "sharingSummary_one": "{{license}} · {{count}} tag",
+    "sharingSummary_other": "{{license}} · {{count}} tags",
+    "noLicense": "No licence",
+    "languageLabel": "Language",
+    "languageHelp": "The language the quiz is written in. Players see it in the templates, and a store filters by it.",
+    "licenseLabel": "Licence",
+    "licenseHelp": "The terms others may reuse the quiz under. Required to offer it as a template. You must hold the rights to its content and media.",
+    "license": {
+      "cc0": "CC0 — no conditions",
+      "ccBy": "CC BY 4.0 — credit the author",
+      "ccBySa": "CC BY-SA 4.0 — credit, share alike"
+    },
+    "tagsLabel": "Tags",
+    "tagsPlaceholder": "Add a tag…",
+    "tagsHelp": "Up to 5 keywords to find the quiz among templates. Press Enter to add one.",
+    "removeTag": "Remove tag {{tag}}",
+    "saveError": "Could not save the change.",
+    "sharedLabel": "Share with the instance’s other hosts",
+    "sharedHelp": "They see it in their quizzes, read-only: they can present it without keeping results, or create their own copy from it. Unchecked, it stays yours alone.",
+    "sharedOn": "Shared",
+    "sharedOff": "Private",
+    "saving": "Saving…",
+    "saved": "Saved"
+  },
+  "broadcast": {
+    "fullCaptureHelp": "Keeps each player's answer details (individual tracking). Enable before presenting.",
+    "publish": "Publish (ready)",
+    "presenting": "Starting…",
+    "present": "Present",
+    "backToDraft": "Back to draft",
+    "archive": "Archive",
+    "restore": "Restore",
+    "fullCaptureNext": "Full answer capture the next time it is played"
+  },
+  "feedback": {
+    "enableLabel": "Allow player feedback",
+    "enableHelp": "A rating panel is offered at the end of the quiz, every time it is played.",
+    "title": "Player feedback",
+    "empty": "No feedback yet.",
+    "anonymous": "Anonymous",
+    "starsAriaLabel": "{{value}} out of 5",
+    "seeAll_one": "See the review",
+    "seeAll_other": "See all {{count}} reviews",
+    "backToEditor": "Back to the editor",
+    "loadError": "Could not load the reviews.",
+    "noneForFilter": "No review with this rating.",
+    "count_one": "{{count}} review",
+    "count_other": "{{count}} reviews"
+  },
+  "questions": {
+    "title": "Questions ({{count}})",
+    "add": "Add",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "deleteQuestion": "Delete question",
+    "dragHandle": "Drag to reorder",
+    "itemsCount_one": "{{count}} item",
+    "itemsCount_other": "{{count}} items",
+    "formTitle": "Question",
+    "empty": "No questions. Add one!",
+    "collapseList": "Collapse the list",
+    "expandList": "Expand the list",
+    "unfinished": "Unfinished",
+    "itemActions": "Actions for “{{label}}”"
+  },
+  "slides": {
+    "formTitle": "Slide",
+    "add": "Add a slide",
+    "kind": "Slide",
+    "deleteSlide": "Delete the slide",
+    "durationManual": "manual"
+  },
+  "slideForm": {
+    "bodyPlaceholder": "Text to display…",
+    "contrastLegend": "Text contrast",
+    "tone": {
+      "light": "Light text",
+      "dark": "Dark text"
+    },
+    "outline": "Outline (halo, like subtitles)",
+    "displayLegend": "Auto-advance (automatic mode)",
+    "displayDelayLabel": "Duration (s)",
+    "display": {
+      "default": "Default duration (5 s)",
+      "manual": "Manual: the host clicks",
+      "custom": "Custom duration…"
+    },
+    "displayHint": "In manual mode the host always moves on by hand.",
+    "invalidError": "A slide needs a title, some content or a media.",
+    "submitAdd": "Add",
+    "submitUpdate": "Save",
+    "blocksLegend": "Content",
+    "block": {
+      "heading": "Heading",
+      "subheading": "Subheading",
+      "text": "Text",
+      "image": "Image",
+      "columns2": "2 columns",
+      "columns3": "3 columns"
+    },
+    "dragBlock": "Drag to reorder the block",
+    "removeBlock": "Remove the block",
+    "headingLevel": "Level",
+    "headingPlaceholder": "Heading…",
+    "imageSize": "Size",
+    "imageAlign": "Alignment",
+    "size": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "full": "Full width"
+    },
+    "align": {
+      "left": "Left",
+      "center": "Centre",
+      "right": "Right"
+    },
+    "ratio": "Column split",
+    "textAlign": "Text alignment",
+    "previewLegend": "Preview",
+    "hidePreview": "Hide",
+    "showPreview": "Show",
+    "textSize": "Text size",
+    "sizeShort": {
+      "small": "S",
+      "medium": "M",
+      "large": "L"
+    },
+    "titleEdit": "Edit slide",
+    "titleAdd": "New slide",
+    "mediaLegend": "Slide media",
+    "videoCover": "Fills the slide behind its content (cropped to the screen).",
+    "videoLoop": "Loop",
+    "videoLoopHint": "Runs as long as the slide shows. Off: plays once and stays on its last frame — the slide waits for its end in auto mode.",
+    "videoSound": "Audio",
+    "videoSoundHint": "Plays the video’s own audio. Off: muted, and the slide can have an audio of its own.",
+    "audioExcludesVideoSound": "The slide already has an audio: one at a time. Remove it to turn the video’s on.",
+    "videoSoundExcludesAudio": "The video plays its own audio: no extra audio. Mute the video to add one.",
+    "variablesLegend": "Variables",
+    "variablesHint": "Write one in a heading or a text: it is replaced wherever the slide shows. The quiz’s appear filled in the preview, the lobby’s once the quiz is played.",
+    "variables": {
+      "title": "The quiz’s title",
+      "description": "The quiz’s description",
+      "questions": "How many questions it has",
+      "author": "Its author",
+      "tags": "Its tags",
+      "license": "Its licence",
+      "room": "The lobby’s name",
+      "host": "The host’s name",
+      "pin": "The lobby’s PIN",
+      "join": "The address to join (host/join)",
+      "players": "How many participants are connected",
+      "question": "The number of the question that follows the slide",
+      "total": "How many questions the quiz has",
+      "remaining": "How many questions are left, the next one included",
+      "date": "Today’s date",
+      "time": "The time"
+    },
+    "blockRemoved": "Block removed.",
+    "undo": "Undo",
+    "emptySkipped": "Empty — skipped when saved.",
+    "moveToDraft": {
+      "title": "Save this empty slide?",
+      "description": "This quiz is published, so it can be presented at any time: a slide must show something. Move the quiz back to draft to save this one as it is, or keep editing."
+    }
+  },
+  "formSaved": "Saved",
+  "discardConfirm": {
+    "title": "Discard changes?",
+    "description": "Unsaved changes will be lost.",
+    "confirmLabel": "Discard",
+    "discardAndContinue": "Discard and continue",
+    "saveAndContinue": "Save and continue",
+    "saveAndClose": "Save and close"
+  },
+  "emptyPane": {
+    "emptyTitle": "This quiz is empty",
+    "emptyHint": "Start with a question, or with an intro slide.",
+    "selectTitle": "Nothing selected",
+    "selectHint": "Pick an item in the list to edit it."
+  },
+  "deleteConfirm": {
+    "title": "Delete this quiz?",
+    "description": "“{{title}}” and its questions will be permanently deleted. This action cannot be undone.",
+    "confirmLabel": "Delete"
+  },
+  "questionForm": {
+    "typeLabel": "Type",
+    "promptLabel": "Prompt",
+    "promptPlaceholder": "Your question…",
+    "playbackLegend": "Playback",
+    "timingLegend": "Timing",
+    "pointsLegend": "Points",
+    "answerExplanationLabel": "Answer explanation (shown with the right answer)",
+    "answerExplanationPlaceholder": "Why this is the right answer… (optional)",
+    "timeLimitLabel": "Time (s)",
+    "revealDelayLabel": "Answer shown for (s)",
+    "revealDelayPlaceholder": "auto",
+    "revealDelayHint": "In auto mode: how long the right answer stays on screen before moving on. Empty = the instance’s setting.",
+    "audioTargetLabel": "Who hears this audio",
+    "audioTargetHint": "Which devices play this question's audio or video. \"Every device\" includes the phones on site, which echo if they share a space.",
+    "audioTargetDefault": "The quiz's setting in the lobby",
+    "waveformSizeLabel": "Waveform size",
+    "waveformSizeHint": "How thick the audio's waveform is drawn on the projection and the phones.",
+    "waveformPreview": "Waveform preview",
+    "waveformHiddenNote": "Hidden on the projection and the phones — the audio still plays, and your console still shows it.",
+    "waveformSize": {
+      "S": "Small",
+      "M": "Medium",
+      "L": "Large",
+      "hidden": "Hidden"
+    },
+    "pointsLabel": "Points",
+    "pointsMode": {
+      "standard": "Standard",
+      "double": "Double",
+      "fixed": "Fixed (no speed bonus)"
+    },
+    "optionsLegend": "Answer choices",
+    "optionAriaLabel": "choice {{index}}",
+    "dragOption": "Drag to reorder the choice",
+    "optionPlaceholder": "Choice {{index}}",
+    "orderAriaLabel": "Place of answer {{index}} in the right order",
+    "correct": "Correct",
+    "removeOption": "Remove choice {{index}}",
+    "addOption": "Add a choice",
+    "acceptedAnswersLegend": "Accepted answers",
+    "answerAriaLabel": "answer {{index}}",
+    "removeAnswer": "Remove answer {{index}}",
+    "addAnswer": "Add an answer",
+    "numericValueLabel": "Target value",
+    "numericToleranceLabel": "Tolerance ±",
+    "submitUpdate": "Save",
+    "submitAdd": "Add",
+    "invalidError": "Invalid question.",
+    "scoringLabel": "Scoring",
+    "scoring": {
+      "multiple_choice": {
+        "standard": "All or nothing",
+        "partial": "Partial credit"
+      },
+      "ordering": {
+        "standard": "All or nothing",
+        "partial": "Partial credit"
+      },
+      "text_input": {
+        "standard": "Exact match",
+        "lenient": "Tolerate typos"
+      },
+      "numeric": {
+        "standard": "Within tolerance",
+        "closest": "Closest answer wins"
+      },
+      "image_choice": {
+        "standard": "All or nothing",
+        "partial": "Partial credit"
+      }
+    },
+    "scoringHelp": {
+      "multiple_choice": {
+        "standard": "All or nothing: every right answer ticked, and no wrong one.",
+        "partial": "Partial credit: each right tick earns its share, each wrong tick cancels one."
+      },
+      "ordering": {
+        "standard": "All or nothing: every item in its place.",
+        "partial": "Partial credit: share of the elements at the right position."
+      },
+      "text_input": {
+        "standard": "Exact match, once case and accents are set aside.",
+        "lenient": "Tolerate typos: one edit up to 5 letters, two beyond (after case/accent normalisation)."
+      },
+      "numeric": {
+        "standard": "Within the tolerance counts as right; points scale with speed.",
+        "closest": "Closest answer wins: scored at the reveal — exact (within tolerance) = full points, then 75 / 50 / 30 %, 10 % beyond; no speed bonus."
+      },
+      "image_choice": {
+        "standard": "All or nothing: every right picture ticked, and no wrong one.",
+        "partial": "Partial credit (several right pictures): each right tick earns its share, each wrong tick cancels one."
+      }
+    },
+    "removeOptionConfirm": {
+      "title": "Remove this choice?",
+      "description": "“{{label}}” will be removed from the question.",
+      "confirmLabel": "Remove"
+    },
+    "titleEdit": "Edit question",
+    "titleAdd": "New question",
+    "stretchedTime": "The media lasts {{media}} s: the question will last {{total}} s (end of the media + the quiz’s {{tail}} s pause).",
+    "listenFirstLabel": "Start the timer when the media ends",
+    "listenFirstHint": "Listen first, then answer: nobody can answer while the audio or video plays, and everyone gets the full time to think afterwards.",
+    "listenFirstTime": "The media plays {{media}} s, then the {{time}} s of answering start.",
+    "promptImageNotice": "This image in the prompt would be better in the question’s media: framed on every screen, zoomable on phones, loaded ahead.",
+    "promptImageMove": "Move to the media",
+    "imagesLegend": "Pictures",
+    "imageCountLabel": "How many",
+    "multiSelectLabel": "Several right answers",
+    "multiSelectHint": "Participants tick every right picture, then submit — scored like a multiple choice.",
+    "imageCropNote": "Each picture is cropped to fill its tile, as the projection shows it.",
+    "imageAdd": "Add a picture",
+    "imageRequired": "Choose a picture for this answer.",
+    "imageAltLabel": "Alternative text",
+    "imageAltAria": "Alternative text of picture {{index}}",
+    "imageAltPlaceholder": "What the picture shows, for whoever cannot see it",
+    "imageAltRequired": "Describe the picture: it is the answer for whoever cannot see it.",
+    "imageCountConfirm": {
+      "title": "Reduce the number of pictures?",
+      "description": "Extra answers and their pictures will be removed.",
+      "confirmLabel": "Remove"
+    },
+    "trueOption": "True",
+    "falseOption": "False",
+    "clampedTime": "Set to {{value}} s: a question lasts {{min}} to {{max}} s.",
+    "clampedReveal": "Set to {{value}} s: the pause lasts {{min}} to {{max}} s.",
+    "addOptionMax": "{{max}} answers max",
+    "addAnswerMax": "{{max}} answers max",
+    "moveToDraft": {
+      "title": "Save this unfinished question?",
+      "description": "This quiz is published, so it can be presented at any time: it only takes complete questions. Move it back to draft to save this one as it is, or keep editing.",
+      "confirmLabel": "Move to draft and save",
+      "cancelLabel": "Keep editing"
+    },
+    "optionActions": "Actions for choice {{index}}",
+    "removeOptionShort": "Remove",
+    "ticksCleared": "The type changed: the right answers were cleared. Tick them again under the new rules.",
+    "explanationWritten": "Written",
+    "explanationEmpty": "Empty",
+    "numericLegend": "Answer",
+    "decimalsAllowed": "Decimals are fine: 3.14, 0.5…",
+    "timingSummary": "{{time}} s",
+    "timingSummaryStretched": "{{time}} s ({{total}} s with the media)",
+    "revealDelayAuto": "answer shown auto",
+    "revealDelaySummary": "answer shown {{seconds}} s",
+    "place_ordinal_one": "{{count}}st",
+    "place_ordinal_two": "{{count}}nd",
+    "place_ordinal_few": "{{count}}rd",
+    "place_ordinal_other": "{{count}}th",
+    "mediaPositionLabel": "Picture on the big screen",
+    "mediaPositionHint": "Where the picture sits against the text; the answers stay below.",
+    "mediaPosition": {
+      "bottom": "Below the text",
+      "top": "Above the text",
+      "left": "Left of the text",
+      "right": "Right of the text"
+    },
+    "revealDelayAutoValue": "auto ({{seconds}} s)",
+    "revealDelaySummaryAuto": "answer shown {{seconds}} s (auto)"
+  },
+  "preview": {
+    "view": "Preview (player view)",
+    "exitFullscreen": "Exit fullscreen",
+    "fullscreen": "Fullscreen",
+    "noQuestions": "This quiz has no questions yet.",
+    "previous": "Previous",
+    "next": "Next",
+    "questionPosition": "{{index}} / {{total}}",
+    "correctAnswer": "correct answer",
+    "optionFallback": "Choice {{index}}",
+    "acceptedAnswers": "Accepted answers: {{answers}}",
+    "numericTarget": "Target: {{value}} (± {{tolerance}})",
+    "credits": "Credits",
+    "video": "Question video",
+    "sound": "Audio · {{seconds}} s",
+    "steps": "Steps",
+    "backToEditor": "Back to the editor",
+    "device": "Device",
+    "projection": "Projection",
+    "phone": "Phone",
+    "showAnswer": "Show the answer",
+    "title": "Preview",
+    "pin": "Pin",
+    "unpin": "Unpin"
+  },
+  "media": {
+    "alt": "question media",
+    "remove": "Remove media",
+    "uploading": "Uploading…",
+    "add": "Add an image",
+    "fileInputLabel": "Media file",
+    "uploadError": "Upload failed.",
+    "demoDisabled": "Media uploads are disabled on the demo instance.",
+    "altLabel": "Alternative text",
+    "altPlaceholder": "e.g. Kylian Mbappé in a France shirt",
+    "altHelp": "Read aloud by screen readers. Describe what the image shows when it carries part of the question; leave it empty when the image is decoration.",
+    "slotsLegend": "Question media",
+    "visualLabel": "Visual",
+    "audioLabel": "Audio",
+    "kindImage": "Image",
+    "kindVideo": "Video",
+    "none": "None",
+    "addImage": "Add an image",
+    "addVideo": "Add a video",
+    "addAudio": "Add audio",
+    "videoExcludesAudio": "The video already has its own audio: no extra audio track. Remove the video to add audio.",
+    "audioExcludesVideo": "A video already has its own audio: remove the audio to choose a video.",
+    "converting": "Converting…",
+    "convertingPercent": "Converting… {{percent}} %",
+    "cancelConversion": "Cancel",
+    "notice": {
+      "gifFirstFrame": "Animated GIF: only its first frame is kept."
+    },
+    "library": {
+      "close": "Close",
+      "search": "Search by name, alt text or credit",
+      "loading": "Loading…",
+      "empty": "Nothing here yet: the media you upload are kept here, to use again.",
+      "noMatch": "No media matches this search.",
+      "pick": "Use {{name}}",
+      "unused": "Unused",
+      "delete": "Delete {{name}}",
+      "deleteTitle": "Delete this media?",
+      "deleteDescription": "It is used by no quiz. Its file is deleted for good.",
+      "deleteConfirm": "Delete",
+      "deleteError": "The media could not be deleted.",
+      "findElsewhere": "Find elsewhere:",
+      "creditReminder": "Under a CC-BY licence, write the author and the licence in the media's credit.",
+      "title": {
+        "image": "My media · images",
+        "video": "My media · videos",
+        "audio": "My media · audio"
+      },
+      "usedIn_one": "Used in {{count}} quiz",
+      "usedIn_other": "Used in {{count}} quizzes",
+      "openKind": {
+        "image": "My images",
+        "video": "My videos",
+        "audio": "My audio"
+      },
+      "inHistory": "Kept for past results",
+      "tab": {
+        "mine": "My media",
+        "instance": "Global media"
+      },
+      "instanceEmpty": "The administrators have not provided any global media of this kind yet."
+    },
+    "creditLabel": "Credit",
+    "creditPlaceholder": "e.g. Photo: Lin Wei, CC BY 4.0, openverse.org",
+    "creditHelp": "Author, licence and source. Shown in the preview and at the end of the quiz — a CC-BY licence asks for it."
+  },
+  "background": {
+    "legend": "Background",
+    "kind": {
+      "none": "The theme’s",
+      "image": "Image",
+      "gradient": "Gradient",
+      "colour": "Colour"
+    },
+    "color": "Colour {{index}}",
+    "removeColor": "Remove colour {{index}}",
+    "addColor": "Add a colour",
+    "angle": "Angle",
+    "colour": "Colour"
+  },
+  "status": {
+    "draft": "Draft — publish the quiz to present it.",
+    "ready": "Ready to present.",
+    "archived": "Archived — restore it to edit or present it."
+  },
+  "deleteItemConfirm": {
+    "questionTitle": "Delete this question?",
+    "slideTitle": "Delete this slide?",
+    "description": "“{{label}}” will be permanently deleted.",
+    "confirmLabel": "Delete"
+  },
+  "questionTypeHelp": {
+    "single_choice": "One correct answer among 2 to 8 choices. Points scale with speed, plus a streak bonus.",
+    "multiple_choice": "Several correct answers; the participant ticks then submits. All or nothing: the ticked set must match exactly.",
+    "true_false": "Two fixed choices, one correct. The fastest to play.",
+    "text_input": "The participant types the answer. Matched against the accepted answers ignoring case, accents and extra spaces.",
+    "numeric": "The participant enters a number; correct when within ± tolerance of the target.",
+    "ordering": "The participant sorts the choices into the order set by the positions (#). All or nothing.",
+    "poll": "Opinion only: no correct answer, no points; the distribution is shown at the reveal.",
+    "image_choice": "The answers are pictures, 2 or 4, each with its colour and shape. One right picture, or several when set; scored like a single or multiple choice."
+  },
+  "sessions": {
+    "running_one": "{{count}} lobby is playing it",
+    "running_other": "{{count}} lobbies are playing it",
+    "players_one": "{{count}} player",
+    "players_other": "{{count}} players",
+    "liveEditsHint": "Layout and presentation edits (backgrounds, contrast, explanations, slides) reach the lobbies playing it at their next step; questions and answers stay as launched."
+  },
+  "publication": {
+    "open": "Export for publication",
+    "title": "Export for publication",
+    "description": "Checks the quiz against what the community store accepts, then downloads the file to upload to your quizdock-extensions repository.",
+    "download": "Download",
+    "checking": "Checking the quiz…",
+    "failed": "Could not prepare the export.",
+    "check": {
+      "ready": "The quiz is ready",
+      "notReady": "The quiz is not ready",
+      "language": "Language: {{language}}",
+      "license": "Licence: {{license}}",
+      "noLicense": "No licence",
+      "tags": "Tags: {{tags}}",
+      "noTags": "No tags",
+      "size": "Size: {{size}} of {{max}}",
+      "uncredited_one": "{{count}} media without a credit",
+      "uncredited_other": "{{count}} media without a credit",
+      "credited": "Every media has a credit"
+    },
+    "fix": {
+      "ready": "Mark the quiz as ready (Publish) first.",
+      "settings": "Set it in the quiz settings, under Sharing.",
+      "size": "Lighten or remove the heaviest media:",
+      "credit": "You are responsible for the rights to every image, audio and video you publish. Credit them in your media library (author, licence, source)."
+    },
+    "kind": {
+      "image": "Image",
+      "video": "Video",
+      "audio": "Audio"
+    },
+    "slugLabel": "Short name",
+    "slugHelp": "How the store knows this quiz in your repository. File: {{file}}",
+    "slugChanged": "Changing it from “{{previous}}” makes a new quiz for the store: delete the old file from your repository."
+  },
+  "readOnly": {
+    "notice": "{{owner}}'s quiz: you can read it, not change it.",
+    "presentWithoutResults": "Present\nwithout keeping results",
+    "createFrom": "Create a quiz\nfrom this",
+    "props": {
+      "orderShown": "Listed in the right order.",
+      "seconds_one": "{{count}} second",
+      "seconds_other": "{{count}} seconds",
+      "muted": "muted"
+    },
+    "empty": "No questions yet."
+  },
+  "publishChecklist": {
+    "title_one": "1 step to finish before publishing",
+    "title_other": "{{count}} steps to finish before publishing",
+    "description": "A published quiz can be presented at any time, so every question must be complete. Drafts keep whatever you save.",
+    "untitled": "Question without text",
+    "open": "Open"
+  },
+  "formIssues": {
+    "errors_one": "1 error",
+    "errors_other": "{{count}} errors",
+    "toFinish_one": "1 thing to finish",
+    "toFinish_other": "{{count}} things to finish"
+  },
+  "importReport": {
+    "imported_one": "1 question imported from Kahoot.",
+    "imported_other": "{{count}} questions imported from Kahoot.",
+    "media": "Pictures and audio are not brought over.",
+    "incomplete_one": "1 question to finish before publishing: it is flagged in the list.",
+    "incomplete_other": "{{count}} questions to finish before publishing: they are flagged in the list.",
+    "skipped": "Row {{row}} left out: {{reason}}",
+    "reasons": {
+      "invalid_time": "a time limit outside {{min}}–{{max}} seconds",
+      "formula": "formulas are not read",
+      "invalid_content": "a text too long for QuizDock"
+    }
+  }
+}

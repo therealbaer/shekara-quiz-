@@ -1,0 +1,393 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+/* Inside a surface that carries a background (question or slide, game/surface.tsx). */
+@custom-variant on-backdrop (&:where([data-scheme] *));
+
+:root,
+/* Light inside a dark page: the live screens and their previews, a light sample. */
+.light {
+  color-scheme: light;
+  /* The instance's look (lib/look.ts) when it sets one; override.css still wins. */
+  --radius: var(--look-radius, 0.625rem);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: var(--look-primary, oklch(0.55 0.22 264));
+  --primary-foreground: var(--look-primary-foreground, oklch(0.985 0 0));
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  /* 4.5:1 on the grey surfaces (--muted) too, not only on white. */
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  /* Red words on its 15% tint (a "Refused" badge): 4.5:1 there too. */
+  --destructive-text: oklch(0.5 0.2 27);
+  --border: oklch(0.922 0 0);
+  /* A field's outline must reach 3:1 against the page (WCAG 1.4.11); --border stays for
+     decorative separators. */
+  --input: oklch(0.6 0 0);
+  --ring: var(--look-primary, oklch(0.55 0.22 264));
+  /* Links and the mark of the current page: the instance's accent (lib/look.ts). */
+  --link: var(--link-light, oklch(0.55 0.22 264));
+  --success: oklch(0.6 0.17 150);
+  --success-foreground: oklch(0.985 0 0);
+  /* Green words (a "Ready" badge, a tick, "Saved"): 4.5:1 on white and on its 15% tint. */
+  --success-text: oklch(0.46 0.14 150);
+  /* The main action's green (Present, Start, Next): white text at 4.5:1, every mode. */
+  --main-action: oklch(0.5 0.15 150);
+  /* Amber: the second half of a question's time, a double-points badge, the rating
+     stars; `--warning-text` for words in it on a light ground. */
+  --warning: oklch(76.9% 0.188 70.08);
+  --warning-text: oklch(53% 0.163 48.998);
+  /* An answer's colour, as its author picked it: its identity on every screen. */
+  --answer-red: oklch(57.7% 0.245 27.325);
+  --answer-blue: oklch(54.6% 0.245 262.881);
+  --answer-yellow: oklch(76.9% 0.188 70.08);
+  --answer-green: oklch(62.7% 0.194 149.214);
+  --answer-purple: oklch(55.8% 0.288 302.321);
+  --answer-orange: oklch(70.5% 0.213 47.604);
+  --answer-pink: oklch(59.2% 0.249 0.584);
+  --answer-teal: oklch(60% 0.118 184.704);
+  --answer-none: oklch(44.6% 0.043 257.281);
+  /* The text laid on each answer colour: white here, a quiz theme picks it (game/theme.tsx). */
+  --answer-red-foreground: oklch(1 0 0);
+  --answer-blue-foreground: oklch(1 0 0);
+  --answer-yellow-foreground: oklch(1 0 0);
+  --answer-green-foreground: oklch(1 0 0);
+  --answer-purple-foreground: oklch(1 0 0);
+  --answer-orange-foreground: oklch(1 0 0);
+  --answer-pink-foreground: oklch(1 0 0);
+  --answer-teal-foreground: oklch(1 0 0);
+  /* A wrong answer at the reveal: low contrast, never see-through (UI system §1.4). */
+  --answer-off: oklch(0.93 0 0);
+  --answer-off-fill: oklch(0.85 0 0);
+  --answer-off-text: oklch(0.45 0 0);
+  /* The podium's steps: first, second, third. */
+  --podium-1: oklch(76.9% 0.188 70.08);
+  --podium-2: oklch(70.4% 0.04 256.788);
+  --podium-3: oklch(47.3% 0.137 46.201);
+}
+
+.dark {
+  color-scheme: dark;
+  /* The accent lightened until it reads at 7:1 (lib/look.ts). */
+  --link: var(--link-dark, oklch(0.72 0.15 260));
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: var(--look-primary, oklch(0.7 0.18 264));
+  --primary-foreground: var(--look-primary-foreground, oklch(0.145 0 0));
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --destructive-text: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: var(--look-primary, oklch(0.7 0.18 264));
+  --success: oklch(0.7 0.17 150);
+  --success-foreground: oklch(0.145 0 0);
+  --success-text: oklch(0.75 0.15 150);
+  /* Amber words on a dark ground: the light one would sink into it. */
+  --warning-text: oklch(0.82 0.15 75);
+}
+
+/*
+ * Local palette of a surface that carries a background (game/surface.tsx). The
+ * author's text tone picks it — light text means a dark background, so a dark
+ * palette — and it re-themes that subtree only. Neutrals only: the brand's
+ * colours (primary, answers, success…) stay the instance's. `--card` is the
+ * translucent panel the UI sits on; `--qd-halo` the subtitle-like outline of
+ * text laid on the background.
+ */
+[data-scheme='dark'] {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.2 0 0 / 0.84);
+  --card-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.84 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 25%);
+  --input: oklch(1 0 0 / 45%);
+  --success-text: oklch(0.75 0.15 150);
+  --destructive-text: oklch(0.75 0.15 25);
+  --qd-halo: 0 0 2px rgb(0 0 0 / 0.95), 0 0 8px rgb(0 0 0 / 0.9), 0 2px 2px rgb(0 0 0 / 0.9);
+}
+[data-scheme='light'] {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0 / 0.86);
+  --card-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.95 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+  --accent: oklch(0.95 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0 0 0 / 20%);
+  --input: oklch(0 0 0 / 40%);
+  --success-text: oklch(0.46 0.14 150);
+  --destructive-text: oklch(0.5 0.2 27);
+  --qd-halo:
+    0 0 2px rgb(255 255 255 / 0.95), 0 0 8px rgb(255 255 255 / 0.9),
+    0 2px 2px rgb(255 255 255 / 0.9);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-text: var(--destructive-text);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-text: var(--success-text);
+  --color-main-action: var(--main-action);
+  --color-link: var(--link);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-answer-red: var(--answer-red);
+  --color-answer-blue: var(--answer-blue);
+  --color-answer-yellow: var(--answer-yellow);
+  --color-answer-green: var(--answer-green);
+  --color-answer-purple: var(--answer-purple);
+  --color-answer-orange: var(--answer-orange);
+  --color-answer-pink: var(--answer-pink);
+  --color-answer-teal: var(--answer-teal);
+  --color-answer-none: var(--answer-none);
+  --color-answer-red-foreground: var(--answer-red-foreground);
+  --color-answer-blue-foreground: var(--answer-blue-foreground);
+  --color-answer-yellow-foreground: var(--answer-yellow-foreground);
+  --color-answer-green-foreground: var(--answer-green-foreground);
+  --color-answer-purple-foreground: var(--answer-purple-foreground);
+  --color-answer-orange-foreground: var(--answer-orange-foreground);
+  --color-answer-pink-foreground: var(--answer-pink-foreground);
+  --color-answer-teal-foreground: var(--answer-teal-foreground);
+  --color-answer-off-text: var(--answer-off-text);
+  --color-podium-1: var(--podium-1);
+  --color-podium-2: var(--podium-2);
+  --color-podium-3: var(--podium-3);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  /* Only the participant has a viewport-bound frame. Contain browser bounce and
+     pull-to-refresh too; its content regions still scroll and pinch zoom stays enabled. */
+  html:has([data-shell='participant']) {
+    overscroll-behavior-y: none;
+  }
+  body:has([data-shell='participant']) {
+    overflow: hidden;
+  }
+  * {
+    border-color: var(--border);
+  }
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+/*
+ * Centred content widths — the one place the app's breakpoints live.
+ * `content-*` centres a block and caps its width; pages pick a tier, never a
+ * raw max-w.
+ *
+ * A page that works — a list, a table, an editor — fills the shell and claims
+ * the screen it was given: it asks for no tier at all. Narrowing is for the
+ * pages that would otherwise be a handful of words lost in the middle of a
+ * monitor. lg: a surface framed like the slide it shows (preview);
+ * md: reading and forms (profile); sm: a single card (sign in, join).
+ */
+@theme {
+  /* The app's typeface: a font of the brand's goes here (override.css). */
+  --font-sans: var(--look-font, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+  --container-shell: 90rem;
+  --container-content-lg: 72rem;
+  --container-content-md: 48rem;
+  --container-content-sm: 28rem;
+  --container-phone: 32rem;
+}
+@utility content-shell {
+  width: 100%;
+  max-width: var(--container-shell);
+  margin-inline: auto;
+}
+@utility content-lg {
+  width: 100%;
+  max-width: var(--container-content-lg);
+  margin-inline: auto;
+}
+@utility content-md {
+  width: 100%;
+  max-width: var(--container-content-md);
+  margin-inline: auto;
+}
+@utility content-sm {
+  width: 100%;
+  max-width: var(--container-content-sm);
+  margin-inline: auto;
+}
+@utility content-phone {
+  width: 100%;
+  max-width: var(--container-phone);
+  margin-inline: auto;
+}
+
+/* TipTap (MarkdownEditor): Tailwind's preflight strips list and code styling,
+   so the WYSIWYG surface mirrors what the `Markdown` component renders. */
+@layer components {
+  .tiptap {
+    white-space: pre-wrap;
+  }
+  .tiptap > * + * {
+    margin-top: 0.5rem;
+  }
+  .tiptap ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .tiptap ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .tiptap code {
+    border-radius: 0.25rem;
+    background: rgb(0 0 0 / 0.1);
+    padding: 0 0.25rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.9em;
+  }
+  .tiptap pre {
+    border-radius: 0.25rem;
+    background: rgb(0 0 0 / 0.1);
+    padding: 0.75rem;
+    overflow-x: auto;
+  }
+  .tiptap pre code {
+    background: none;
+    padding: 0;
+  }
+  .tiptap img {
+    max-height: 40vh;
+    border-radius: 0.5rem;
+  }
+  .tiptap img.ProseMirror-selectednode {
+    outline: 2px solid var(--ring);
+  }
+}
+
+/* Animated verdict (game/result-mark.tsx): the ring draws, then the stroke. */
+.qd-mark-ring {
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  animation: qd-draw 0.45s ease-out forwards;
+}
+.qd-mark-stroke {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: qd-draw 0.3s ease-out 0.4s forwards;
+}
+.qd-mark-stroke-2 {
+  animation-delay: 0.6s;
+}
+.qd-mark {
+  animation: qd-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+@keyframes qd-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes qd-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* A call to act that breathes (the participant's "I'm ready!"), and a block that pops in. */
+.qd-breathe {
+  animation: qd-breathe 2.4s ease-in-out infinite;
+}
+.qd-pop {
+  animation: qd-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+@keyframes qd-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 0.6rem transparent;
+  }
+}
+/* The reading window, before the answers open: stripes that run, the time not yet counted. */
+.qd-reading {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, white 30%, transparent) 0 0.5rem,
+    transparent 0.5rem 1rem
+  );
+  background-size: 1.414rem 100%;
+  animation: qd-reading 0.6s linear infinite;
+}
+@keyframes qd-reading {
+  to {
+    background-position: 1.414rem 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qd-reading,
+  .qd-breathe,
+  .qd-pop,
+  .qd-mark,
+  .qd-mark-ring,
+  .qd-mark-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

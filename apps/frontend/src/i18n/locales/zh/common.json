@@ -1,0 +1,71 @@
+{
+  "loading": "加载中…",
+  "confirm": "确认",
+  "cancel": "取消",
+  "close": "关闭",
+  "quizStatus": {
+    "draft": "草稿",
+    "ready": "就绪",
+    "archived": "已归档"
+  },
+  "markdownEditor": {
+    "visual": "可视化编辑",
+    "source": "Markdown",
+    "bold": "粗体",
+    "italic": "斜体",
+    "code": "代码",
+    "codeBlock": "代码块",
+    "bulletList": "无序列表",
+    "orderedList": "有序列表"
+  },
+  "captureConfirm": {
+    "title": "开启完整答题记录？",
+    "description": "将保存每位参与者的每个答案及其昵称：这属于个人数据（GDPR — 请告知参与者并事后清除）。会话归档也会占用大得多的数据库空间。仅在需要个人跟踪（评估、认证）时使用。",
+    "confirmLabel": "开启"
+  },
+  "draft": {
+    "restored": "已恢复草稿 — 找回了你未保存的修改。",
+    "discard": "放弃草稿"
+  },
+  "titles": {
+    "login": "登录",
+    "dashboard": "我的测验",
+    "editor": "编辑器",
+    "preview": "预览",
+    "feedback": "评价",
+    "sessions": "历史",
+    "session": "房间",
+    "player": "参与者",
+    "control": "控制台",
+    "screen": "投影",
+    "join": "加入",
+    "live": "开放的房间",
+    "templates": "模板",
+    "profile": "我的账号",
+    "template": "模板",
+    "instanceMedia": "实例媒体",
+    "admin": "管理",
+    "setup": "初始化",
+    "history": "场次",
+    "historyRoom": "房间",
+    "themes": "主题",
+    "theme": "主题"
+  },
+  "demo": {
+    "banner": "公开演示——所有访客共用一个主持人账号；每小时清空一次。"
+  },
+  "chromiumOnly": "此页面专为 Chrome、Edge 或其他 Chromium 浏览器设计。在当前浏览器中，视频和音频的上传与播放可能无法正常工作。",
+  "play": "播放",
+  "pause": "暂停",
+  "position": "音频中的位置",
+  "fallback": {
+    "notFoundTitle": "此页面不存在",
+    "notFoundText": "链接可能已过期，或其指向的内容已被删除。",
+    "errorTitle": "出了点问题",
+    "errorText": "此页面已停止运行。已保存的内容是安全的。",
+    "backHome": "返回首页",
+    "tryAgain": "重试"
+  },
+  "stale": "无法重新读取：显示的是上一次读取的内容。",
+  "retry": "重试"
+}

@@ -1,0 +1,729 @@
+// Schéma de données QuizDock — source : specifications/SPECIFICATIONS-DONNEES.md
+// Conventions (§0) : PK/FK = ULID char(26) ; DB en snake_case (@map/@@map),
+// TS en camelCase ; horodatage timestamptz UTC ; enums Postgres natifs (§3).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [citext]
+}
+
+// ─── Énumérations (§3) ────────────────────────────────────────────────────
+
+// Les membres portent directement la valeur du domaine (§3) : la valeur émise par
+// le client Prisma == valeur en base == valeur sur le fil (REST/WS), cohérente avec
+// le package @quiz-dock/contracts. (@@map nomme le type Postgres.)
+
+enum UserRole {
+  host
+  player
+  admin
+
+  @@map("user_role")
+}
+
+enum QuizStatus {
+  draft
+  ready
+  archived
+
+  @@map("quiz_status")
+}
+
+enum QuestionType {
+  single_choice
+  multiple_choice
+  true_false
+  text_input
+  numeric
+  ordering
+  poll
+  /// Answers are pictures (2 or 4), each with its colour and shape; one or several right.
+  image_choice
+
+  @@map("question_type")
+}
+
+enum PointsMode {
+  standard
+  double
+  none
+  /// Full base points for a right answer, no speed weighting (thinking questions).
+  fixed
+
+  @@map("points_mode")
+}
+
+/// Per-type scoring rule; `standard` is the historical behaviour of every type.
+/// numeric: `closest` ranks answers by distance. multiple_choice / ordering:
+/// `partial` gives credit per right element. text_input: `lenient` tolerates typos.
+enum QuestionScoring {
+  standard
+  closest
+  partial
+  lenient
+
+  @@map("question_scoring")
+}
+
+enum OptionColor {
+  red
+  blue
+  yellow
+  green
+  purple
+  orange
+  pink
+  teal
+
+  @@map("option_color")
+}
+
+enum OptionShape {
+  triangle
+  diamond
+  circle
+  square
+  star
+  hexagon
+  heart
+  cross
+
+  @@map("option_shape")
+}
+
+enum MediaKind {
+  image
+  audio
+  video
+  /// A quiz theme's answer icon: a monochrome SVG, sanitised at upload (THEMING §2.2).
+  icon
+  /// A quiz theme's font, woff2 (THEMING §1.3).
+  font
+
+  @@map("media_kind")
+}
+
+/// Where a sound comes from: a file the author uploaded, or the editor's microphone.
+enum AudioOrigin {
+  upload
+  recording
+
+  @@map("audio_origin")
+}
+
+/// How thick a question's waveform is drawn: S 1em, M 2.5em, L 5em.
+enum WaveformSize {
+  S
+  M
+  L
+  hidden
+}
+
+/// Where a question's picture or video sits against its text on the projection.
+enum MediaPosition {
+  bottom
+  top
+  left
+  right
+}
+
+/// Which devices play a question's sound (see AudioTarget in @quiz-dock/contracts).
+enum AudioTarget {
+  projection
+  projection_remote
+  everyone
+}
+
+enum SessionStatus {
+  lobby
+  in_progress
+  ended
+  interrupted
+  archived
+
+  @@map("session_status")
+}
+
+// ─── Tables (§2) ──────────────────────────────────────────────────────────
+
+/// §2.1 — comptes (animateurs, participants connectés, admins).
+model User {
+  id            String     @id @default(ulid()) @db.Char(26)
+  oidcSubject   String     @unique @map("oidc_subject")
+  displayName   String     @map("display_name")
+  email         String?    @unique @db.Citext
+  /// Effective roles, recomputed on every request: the union of what was assigned
+  /// and what the context derives (IdP claims, or the host seat). An **empty set
+  /// is a participant** — `player` is the floor, not something one holds.
+  /// `[admin, host]` is a legitimate account: it sees the instance *and* runs its
+  /// own bank (RG-14).
+  roles         UserRole[]
+  /// What the operator granted through the CLI. Sticky: provisioning never takes
+  /// it away, and the host seat never clears it.
+  assignedRoles UserRole[] @map("assigned_roles")
+  /// The interface language of the host's own screens (#209); null = the instance's.
+  locale        String?
+  /// What the account remembers wherever it signs in (`UserPreferences` in the
+  /// contracts). Read key by key: an unknown or stale key falls back to its default.
+  preferences   Json       @default("{}")
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt     DateTime?  @map("deleted_at") @db.Timestamptz(6)
+
+  quizzes        Quiz[]
+  mediaAssets    MediaAsset[]
+  themes         Theme[]
+  selections     Selection[]
+  hostedSessions GameSessionLog[]
+  playerResults  PlayerResultLog[]
+  hostSeat       HostSeat?
+
+  @@map("user")
+}
+
+/// Local mode (`AUTH_MODE=none`): the single **host seat**. One row at most (`id = 1`,
+/// CHECK in SQL). Claimed intentionally by a local user, released on log out or once
+/// `expires_at` is past (checked lazily on read — no scheduler).
+model HostSeat {
+  id        Int       @id @default(1) @db.SmallInt
+  userId    String    @unique @map("user_id") @db.Char(26)
+  claimedAt DateTime  @default(now()) @map("claimed_at") @db.Timestamptz(6)
+  expiresAt DateTime? @map("expires_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("host_seat")
+}
+
+/// §2.2 — quiz (banque privée du animateur).
+model Quiz {
+  id                 String      @id @default(ulid()) @db.Char(26)
+  ownerId            String      @map("owner_id") @db.Char(26)
+  title              String
+  description        String?
+  coverMediaId       String?     @map("cover_media_id") @db.Char(26)
+  status             QuizStatus  @default(draft)
+  /// Shared with the instance's other hosts: listed in their bank, read-only, to copy from
+  /// ("Create from this"). Off by default: a private quiz is the owner's alone.
+  shared             Boolean     @default(false)
+  language           String      @default("fr")
+  questionCount      Int         @default(0) @map("question_count")
+  /// Quiz Store identity (docs/quiz-bundle.md): kebab-case, taken from an imported bundle or set at first export.
+  slug               String?
+  /// `<username>/<slug>` once submitted to a Quiz Store; null for a quiz that never left this instance.
+  namespace          String?
+  /// Publication counter: bumped every time the quiz is shared to the template
+  /// catalogue (#39), carried over by import. An export does not move it.
+  revision           Int         @default(0)
+  /// ULID of the template this quiz is shared as, minted at the first share and
+  /// never rewritten — withdrawing the entry and sharing again keeps the same
+  /// template for everyone holding a copy (RG-17). Null when never shared, and
+  /// on an imported copy: a copy carries nothing of its origin.
+  publicationId      String?     @map("publication_id") @db.Char(26)
+  domain             String?
+  tags               String[]    @default([])
+  license            String?
+  /// Players may rate the quiz at the end of a session (§2.11); off = no panel, `player:rate` refused.
+  feedbackEnabled    Boolean     @default(true) @map("feedback_enabled")
+  /// Pause kept after a question's sound or video before its time can run out (s, 0–30):
+  /// a question whose media outlasts its timer is stretched, never cut mid-play.
+  mediaTailS         Int         @default(1) @map("media_tail_s")
+  /// Level every sound and video is brought to at playback (LUFS): -14 loud, -16 balanced, -23 calm.
+  loudnessTargetLufs Int         @default(-16) @map("loudness_target_lufs")
+  /// Which devices play the sounds, unless a question or the game says otherwise.
+  audioTarget        AudioTarget @default(projection_remote) @map("audio_target")
+  /// Its look on the live screens (THEMING §2): one of the library's themes, or a shipped
+  /// one by its key; neither = the instance's default theme.
+  themeId            String?     @map("theme_id") @db.Char(26)
+  themeBuiltin       String?     @map("theme_builtin")
+  createdAt          DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+  archivedAt         DateTime?   @map("archived_at") @db.Timestamptz(6)
+
+  owner          User             @relation(fields: [ownerId], references: [id])
+  coverMedia     MediaAsset?      @relation("QuizCover", fields: [coverMediaId], references: [id])
+  theme          Theme?           @relation(fields: [themeId], references: [id], onDelete: Restrict)
+  questions      Question[]
+  slides         Slide[]
+  sessionLogs    GameSessionLog[]
+  feedback       QuizFeedback[]
+  selectionItems SelectionItem[]
+
+  @@index([ownerId, status])
+  @@map("quiz")
+}
+
+/// §2.3 — question.
+model Question {
+  id                 String          @id @default(ulid()) @db.Char(26)
+  quizId             String          @map("quiz_id") @db.Char(26)
+  orderIndex         Int             @map("order_index")
+  type               QuestionType
+  prompt             String
+  /// Visual slot: an image or an uploaded video (the asset's kind tells which).
+  visualMediaId      String?         @map("visual_media_id") @db.Char(26)
+  /// Audio slot: an MP3. Never alongside a video — checked by the API, the kinds live on the asset.
+  audioMediaId       String?         @map("audio_media_id") @db.Char(26)
+  /// Markdown shown at REVEAL only (#5) — never sent before.
+  answerExplanation  String?         @map("answer_explanation")
+  /// Optional full-cover background, like a slide's: image or generated gradient (exclusive).
+  backgroundMediaId  String?         @map("background_media_id") @db.Char(26)
+  backgroundGradient Json?           @map("background_gradient")
+  /// How the background is laid (THEMING §1.1): `{ mode, size, opacity, grayscale, blur, veil, color }`;
+  /// null = today's cover, veiled for the text tone.
+  backgroundStyle    Json?           @map("background_style")
+  textTone           SlideTextTone   @default(light) @map("text_tone")
+  textOutline        Boolean         @default(true) @map("text_outline")
+  timeLimitS         Int             @default(20) @map("time_limit_s")
+  /// Auto-mode delay on this question's REVEAL, seconds (#6); null = engine default.
+  revealDelayS       Int?            @map("reveal_delay_s")
+  /// Which devices play this question's sound; null = the game's default.
+  audioTarget        AudioTarget?    @map("audio_target")
+  /// How thick its waveform is drawn on the screens.
+  waveformSize       WaveformSize    @default(M) @map("waveform_size")
+  /// Where its picture or video sits against its text on the projection (answers stay below).
+  mediaPosition      MediaPosition   @default(bottom) @map("media_position")
+  /// The timer starts when the media ends (listen first, then answer); needs a known duration.
+  timerAfterMedia    Boolean         @default(false) @map("timer_after_media")
+  pointsMode         PointsMode      @default(standard) @map("points_mode")
+  scoring            QuestionScoring @default(standard)
+  numericValue       Decimal?        @map("numeric_value")
+  numericTolerance   Decimal?        @map("numeric_tolerance")
+  /// image_choice: several pictures may be right (scored like a multiple choice).
+  multiSelect        Boolean         @default(false) @map("multi_select")
+  createdAt          DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  quiz            Quiz                 @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  visualMedia     MediaAsset?          @relation("QuestionVisual", fields: [visualMediaId], references: [id])
+  audioMedia      MediaAsset?          @relation("QuestionAudio", fields: [audioMediaId], references: [id])
+  backgroundMedia MediaAsset?          @relation("QuestionBackground", fields: [backgroundMediaId], references: [id])
+  options         AnswerOption[]
+  acceptedAnswers AcceptedAnswer[]
+  resultStats     QuestionResultStat[]
+  answerLogs      AnswerLog[]
+  slidesBefore    Slide[]
+
+  @@unique([quizId, orderIndex])
+  @@index([quizId])
+  @@map("question")
+}
+
+/// §2.4 — options (QCM, V/F, ordre).
+model AnswerOption {
+  id                String      @id @default(ulid()) @db.Char(26)
+  questionId        String      @map("question_id") @db.Char(26)
+  orderIndex        Int         @map("order_index")
+  text              String?
+  mediaId           String?     @map("media_id") @db.Char(26)
+  /// Alternative text of the option's picture, in the quiz's language: the same
+  /// image serves quizzes in other languages, so it is not the asset's.
+  alt               String?
+  color             OptionColor
+  shape             OptionShape
+  isCorrect         Boolean     @default(false) @map("is_correct")
+  correctOrderIndex Int?        @map("correct_order_index")
+
+  question Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  media    MediaAsset? @relation("OptionMedia", fields: [mediaId], references: [id])
+
+  @@unique([questionId, orderIndex])
+  @@index([questionId])
+  @@map("answer_option")
+}
+
+/// §2.5 — réponses acceptées (type text_input).
+model AcceptedAnswer {
+  id         String @id @default(ulid()) @db.Char(26)
+  questionId String @map("question_id") @db.Char(26)
+  text       String
+  normalized String
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId, normalized])
+  @@map("accepted_answer")
+}
+
+/// Text tone over a full-cover background: light text on a darkened image, or dark text on a lightened one.
+enum SlideTextTone {
+  light
+  dark
+
+  @@map("slide_text_tone")
+}
+
+/// Content slide (#7): a `quiz_item` of kind `slide` — shown in the live sequence,
+/// no answer, no score. Positioned **before** a question (`before_question_id`),
+/// or at the end of the quiz when null; `order_index` orders slides sharing an anchor.
+model Slide {
+  id               String        @id @default(ulid()) @db.Char(26)
+  quizId           String        @map("quiz_id") @db.Char(26)
+  beforeQuestionId String?       @map("before_question_id") @db.Char(26)
+  orderIndex       Int           @map("order_index")
+  /// Composition (#7): ordered blocks — heading, text (Markdown), image, columns. Validated by the API.
+  blocks           Json          @default("[]")
+  /// Optional full-cover background image (exclusive with `gradient`).
+  mediaId          String?       @map("media_id") @db.Char(26)
+  /// A video filling the slide behind its content (#125), over its background.
+  videoMediaId     String?       @map("video_media_id") @db.Char(26)
+  /// The video runs as long as the slide shows; false = played once, held on its last frame.
+  videoLoop        Boolean       @default(true) @map("video_loop")
+  /// The video plays its own sound; false = muted. With its sound, no `audioMediaId` (checked by the API).
+  videoSound       Boolean       @default(true) @map("video_sound")
+  /// The slide's sound (#125), as a question's audio slot.
+  audioMediaId     String?       @map("audio_media_id") @db.Char(26)
+  /// How thick its waveform is drawn: hidden by default (the console still draws it).
+  waveformSize     WaveformSize  @default(hidden) @map("waveform_size")
+  /// Who hears the slide's sound; null = the game's target (as a question's).
+  audioTarget      AudioTarget?  @map("audio_target")
+  /// Optional generated background: `{ angle, colors[] }` (exclusive with `mediaId`).
+  gradient         Json?
+  /// How the background is laid, as a question's `backgroundStyle`.
+  backgroundStyle  Json?         @map("background_style")
+  /// Auto-mode display time in seconds: null = engine default, 0 = the host clicks (manual override).
+  displayDelayS    Int?          @map("display_delay_s")
+  textTone         SlideTextTone @default(light) @map("text_tone")
+  /// Subtitle-like halo around the text to keep it readable over any background.
+  textOutline      Boolean       @default(true) @map("text_outline")
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  quiz           Quiz        @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  beforeQuestion Question?   @relation(fields: [beforeQuestionId], references: [id], onDelete: SetNull)
+  media          MediaAsset? @relation("SlideMedia", fields: [mediaId], references: [id])
+  videoMedia     MediaAsset? @relation("SlideVideo", fields: [videoMediaId], references: [id])
+  audioMedia     MediaAsset? @relation("SlideAudio", fields: [audioMediaId], references: [id])
+
+  @@index([quizId])
+  @@map("slide")
+}
+
+/// §2.6 — médias.
+model MediaAsset {
+  id           String       @id @default(ulid()) @db.Char(26)
+  ownerId      String       @map("owner_id") @db.Char(26)
+  url          String
+  /// Alternative text, written by whoever attached the media (#43). Empty is a
+  /// valid answer for decoration; for a question whose image *is* the question,
+  /// it is what a screen reader has to work with.
+  alt          String?
+  /// Who made it, under which licence, from where — free text, shown with the quiz (#53).
+  credit       String?
+  /// The file name the author picked (with the extension of the stored format), for finding it again.
+  name         String?
+  /// Displayed size of an image or a video, read from the bytes (rotation applied).
+  width        Int?
+  height       Int?
+  /// SHA-256 of the file the author picked, before the browser converted it: a video
+  /// re-encoded never gives the same bytes twice, the original does. Recognising it
+  /// is limited to the author's own media and the instance's.
+  sourceSha256 String?      @map("source_sha256") @db.Char(64)
+  /// One of the instance's media (#62): provided by an administrator to every host, never swept.
+  /// Hosts reuse it as a media of their own on the same file; the quizzes never point at it.
+  instance     Boolean      @default(false)
+  mime         String
+  sizeBytes    BigInt       @map("size_bytes")
+  kind         MediaKind
+  /// Audio and video: length, measured in the editor when the file was chosen.
+  durationMs   Int?         @map("duration_ms")
+  /// Audio: the waveform drawn by the player (AUDIO_PEAK_COUNT values, 0–1).
+  peaks        Float[]      @default([])
+  audioOrigin  AudioOrigin? @map("audio_origin")
+  /// Integrated loudness (EBU R128), for the playback gain — the file itself is never re-encoded.
+  loudnessLufs Float?       @map("loudness_lufs")
+  /// Sample peak, dBFS: how far the playback gain may raise the sound without clipping.
+  peakDbfs     Float?       @map("peak_dbfs")
+  /// The stored file (content-addressed, shared between the media that carry the
+  /// same bytes). Null for a media uploaded before files were shared, until the
+  /// backend adopts its file, and for one whose file is lost.
+  blobSha256   String?      @map("blob_sha256") @db.Char(64)
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  owner               User           @relation(fields: [ownerId], references: [id])
+  blob                MediaBlob?     @relation(fields: [blobSha256], references: [sha256], onDelete: Restrict)
+  coverForQuizzes     Quiz[]         @relation("QuizCover")
+  questionVisuals     Question[]     @relation("QuestionVisual")
+  questionAudios      Question[]     @relation("QuestionAudio")
+  questionBackgrounds Question[]     @relation("QuestionBackground")
+  slides              Slide[]        @relation("SlideMedia")
+  slideVideos         Slide[]        @relation("SlideVideo")
+  slideAudios         Slide[]        @relation("SlideAudio")
+  options             AnswerOption[] @relation("OptionMedia")
+  themes              ThemeMedia[]   @relation("ThemeMedia")
+
+  @@index([ownerId])
+  @@index([blobSha256])
+  @@index([ownerId, sourceSha256])
+  @@map("media_asset")
+}
+
+/// A stored file, named after the SHA-256 of its bytes (MEDIA_DIR/<sha256>).
+/// What a file *is* stays on each media that uses it (kind, length, waveform,
+/// loudness): the bytes never change, so the copies cannot drift.
+model MediaBlob {
+  sha256    String       @id @db.Char(64)
+  mime      String
+  sizeBytes BigInt       @map("size_bytes")
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  assets    MediaAsset[]
+
+  @@map("media_blob")
+}
+
+/// §2.7 — session jouée (trace durable).
+model GameSessionLog {
+  id               String        @id @default(ulid()) @db.Char(26)
+  quizId           String        @map("quiz_id") @db.Char(26)
+  hostId           String        @map("host_id") @db.Char(26)
+  pin              String        @db.Char(6)
+  /// The room it was played in (#89): its sessions are read together. Null before rooms.
+  roomId           String?       @map("room_id") @db.Char(32)
+  /// The room's own name when the session was archived (a copy: no room table). Null = the default.
+  roomName         String?       @map("room_name") @db.VarChar(60)
+  /// The selection the room was opened from, when its host owns it (SPECIFICATIONS-SELECTION):
+  /// its launches are compared. Emptied when the selection is deleted; the session stays.
+  selectionId      String?       @map("selection_id") @db.Char(26)
+  status           SessionStatus @default(ended)
+  language         String
+  playerCount      Int           @default(0) @map("player_count")
+  successRate      Decimal?      @map("success_rate")
+  /// Personalised tracking (RG-16): false = no `player_result_log` (and therefore no
+  /// `answer_log`) was written for this session — aggregates and this summary only.
+  personalTracking Boolean       @default(true) @map("personal_tracking")
+  fullCapture      Boolean       @default(false) @map("full_capture")
+  quizSnapshot     Json?         @map("quiz_snapshot")
+  startedAt        DateTime      @map("started_at") @db.Timestamptz(6)
+  endedAt          DateTime      @map("ended_at") @db.Timestamptz(6)
+  retainUntil      DateTime      @map("retain_until") @db.Timestamptz(6)
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  /// A quiz takes its archived sessions with it.
+  quiz          Quiz                 @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  host          User                 @relation(fields: [hostId], references: [id])
+  selection     Selection?           @relation(fields: [selectionId], references: [id], onDelete: SetNull)
+  playerResults PlayerResultLog[]
+  questionStats QuestionResultStat[]
+  answerLogs    AnswerLog[]
+
+  @@index([quizId])
+  @@index([hostId, startedAt])
+  @@index([retainUntil])
+  @@index([roomId])
+  @@index([selectionId])
+  @@index([startedAt])
+  @@index([endedAt])
+  @@map("game_session_log")
+}
+
+/// §2.8 — résultat d'un participant sur une session.
+model PlayerResultLog {
+  id            String  @id @default(ulid()) @db.Char(26)
+  sessionLogId  String  @map("session_log_id") @db.Char(26)
+  userId        String? @map("user_id") @db.Char(26)
+  nickname      String
+  finalScore    Int     @default(0) @map("final_score")
+  finalRank     Int     @map("final_rank")
+  correctCount  Int     @default(0) @map("correct_count")
+  answeredCount Int     @default(0) @map("answered_count")
+  avgResponseMs Int?    @map("avg_response_ms")
+  maxStreak     Int     @default(0) @map("max_streak")
+
+  sessionLog GameSessionLog @relation(fields: [sessionLogId], references: [id], onDelete: Cascade)
+  user       User?          @relation(fields: [userId], references: [id])
+  answerLogs AnswerLog[]
+
+  @@index([sessionLogId, finalRank])
+  @@index([userId, sessionLogId])
+  @@map("player_result_log")
+}
+
+/// §2.9 — agrégat par question (restitution).
+model QuestionResultStat {
+  id            String  @id @default(ulid()) @db.Char(26)
+  sessionLogId  String  @map("session_log_id") @db.Char(26)
+  /// Null once the question is deleted: history reads the session's frozen snapshot.
+  questionId    String? @map("question_id") @db.Char(26)
+  orderIndex    Int     @map("order_index")
+  correctCount  Int     @default(0) @map("correct_count")
+  answerCount   Int     @default(0) @map("answer_count")
+  successRate   Decimal @default(0) @map("success_rate")
+  avgResponseMs Int?    @map("avg_response_ms")
+  distribution  Json    @default("{}")
+
+  sessionLog GameSessionLog @relation(fields: [sessionLogId], references: [id], onDelete: Cascade)
+  question   Question?      @relation(fields: [questionId], references: [id], onDelete: SetNull)
+
+  @@index([sessionLogId, orderIndex])
+  @@map("question_result_stat")
+}
+
+/// §2.10 — réponse individuelle (mode capture intégrale).
+model AnswerLog {
+  id                String   @id @default(ulid()) @db.Char(26)
+  sessionLogId      String   @map("session_log_id") @db.Char(26)
+  playerResultLogId String   @map("player_result_log_id") @db.Char(26)
+  /// Null once the question is deleted: history reads the session's frozen snapshot.
+  questionId        String?  @map("question_id") @db.Char(26)
+  orderIndex        Int      @map("order_index")
+  answerValue       Json     @map("answer_value")
+  isCorrect         Boolean  @map("is_correct")
+  pointsAwarded     Int      @default(0) @map("points_awarded")
+  responseMs        Int      @map("response_ms")
+  receivedAt        DateTime @map("received_at") @db.Timestamptz(6)
+
+  sessionLog      GameSessionLog  @relation(fields: [sessionLogId], references: [id], onDelete: Cascade)
+  playerResultLog PlayerResultLog @relation(fields: [playerResultLogId], references: [id], onDelete: Cascade)
+  question        Question?       @relation(fields: [questionId], references: [id], onDelete: SetNull)
+
+  @@index([sessionLogId, orderIndex])
+  @@index([playerResultLogId])
+  @@map("answer_log")
+}
+
+/// §2.11 — avis d'un joueur en fin de partie (note Likert 5 + commentaire libre).
+/// Rattaché au quiz ; le `pin`/`playerId` (état live Redis, éphémère) servent au
+/// dédoublonnage (une note par joueur et par partie). Lisible par le seul owner.
+model QuizFeedback {
+  id        String   @id @default(ulid()) @db.Char(26)
+  quizId    String   @map("quiz_id") @db.Char(26)
+  pin       String   @db.Char(6)
+  playerId  String   @map("player_id")
+  /// Null for a rating from another host's game of a shared quiz: their audience stays unnamed.
+  nickname  String?
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  /// One rating per player and per quiz of a room (several quizzes share a PIN).
+  @@unique([pin, playerId, quizId])
+  @@index([quizId, createdAt])
+  @@map("quiz_feedback")
+}
+
+/// Administration (SPECIFICATIONS-ADMIN §3.3): every administrative action — who,
+/// through what, which operation and its parameters (secrets masked), the outcome.
+/// Append-only: the code has no update nor delete of it; backed up with the base.
+model AdminAudit {
+  id         String   @id @default(ulid()) @db.Char(26)
+  at         DateTime @default(now()) @db.Timestamptz(6)
+  via        String   @db.VarChar(8)
+  actor      String
+  userId     String?  @map("user_id") @db.Char(26)
+  address    String?
+  operation  String   @db.VarChar(64)
+  params     Json     @default("{}")
+  outcome    String   @db.VarChar(16)
+  code       String?  @db.VarChar(64)
+  durationMs Int      @map("duration_ms")
+
+  @@index([at])
+  @@index([operation, id])
+  @@map("admin_audit")
+}
+
+/// Administration (SPECIFICATIONS-ADMIN §3.1): a setting changed from the
+/// administration, overriding the environment (default < `.env` < this). The raw
+/// text, read through the setting's schema like an environment value. Also the
+/// instance's own flags (`setup.completed`).
+model InstanceSetting {
+  key       String   @id @db.VarChar(64)
+  value     String
+  updatedBy String   @map("updated_by")
+  userId    String?  @map("user_id") @db.Char(26)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("instance_setting")
+}
+
+/// A quiz theme of the library (THEMING §2.3): the child of a shipped theme, storing only
+/// what it overrides. Every host may use it; its owner and the admins edit it.
+model Theme {
+  id            String   @id @default(ulid()) @db.Char(26)
+  ownerId       String   @map("owner_id") @db.Char(26)
+  name          String
+  /// The shipped theme it inherits from, live, and falls back to (`BUILTIN_THEMES`).
+  parent        String
+  /// What it overrides of its parent (`themeOverridesInput`), assets by media id.
+  overrides     Json     @default("{}")
+  /// Computed at every save (`themeAccessibility`), never declared.
+  accessibility Json
+  /// Store identity, as a quiz's: kebab-case, carried by a theme bundle.
+  slug          String?
+  license       String?
+  revision      Int      @default(0)
+  /// SHA-256 of the parent, the overrides and the assets' bytes: an identical theme met
+  /// again at import is reused, not copied (THEMING §3.4).
+  fingerprint   String?  @db.Char(64)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  owner   User         @relation(fields: [ownerId], references: [id])
+  quizzes Quiz[]
+  media   ThemeMedia[]
+
+  @@index([ownerId])
+  @@index([fingerprint])
+  @@map("theme")
+}
+
+/// The media a theme's overrides point to, so a media in use is never swept or deleted.
+model ThemeMedia {
+  themeId String @map("theme_id") @db.Char(26)
+  mediaId String @map("media_id") @db.Char(26)
+
+  theme Theme      @relation(fields: [themeId], references: [id], onDelete: Cascade)
+  media MediaAsset @relation("ThemeMedia", fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@id([themeId, mediaId])
+  @@index([mediaId])
+  @@map("theme_media")
+}
+
+/// A named, saved, replayable list of quizzes, launched into a room in one go
+/// (SPECIFICATIONS-SELECTION). It refers to its quizzes, never copies them.
+model Selection {
+  id          String   @id @default(ulid()) @db.Char(26)
+  ownerId     String   @map("owner_id") @db.Char(26)
+  name        String   @db.VarChar(60)
+  description String?  @db.VarChar(2000)
+  /// Shared with the instance's other hosts: read, launched, or copied — never its quizzes with it.
+  shared      Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  owner    User             @relation(fields: [ownerId], references: [id])
+  items    SelectionItem[]
+  sessions GameSessionLog[]
+
+  @@index([ownerId])
+  @@map("selection")
+}
+
+/// One quiz of a selection, in its order, with what depends on the quiz: its pace and
+/// whether the lobby's countdown starts it. Goes with the quiz when it is deleted.
+model SelectionItem {
+  id          String  @id @default(ulid()) @db.Char(26)
+  selectionId String  @map("selection_id") @db.Char(26)
+  quizId      String  @map("quiz_id") @db.Char(26)
+  orderIndex  Int     @map("order_index")
+  /// `manual` or `auto` (LIVE §8).
+  mode        String  @default("manual") @db.VarChar(10)
+  /// The lobby's countdown starts it on its own (LIVE §11.4).
+  autoStart   Boolean @default(true) @map("auto_start")
+
+  selection Selection @relation(fields: [selectionId], references: [id], onDelete: Cascade)
+  quiz      Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  /// Each quiz once in a selection.
+  @@unique([selectionId, quizId])
+  @@index([quizId])
+  @@map("selection_item")
+}

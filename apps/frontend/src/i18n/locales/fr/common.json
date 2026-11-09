@@ -1,0 +1,71 @@
+{
+  "loading": "Chargement…",
+  "confirm": "Confirmer",
+  "cancel": "Annuler",
+  "close": "Fermer",
+  "quizStatus": {
+    "draft": "Brouillon",
+    "ready": "Prêt",
+    "archived": "Archivé"
+  },
+  "markdownEditor": {
+    "visual": "Éditeur visuel",
+    "source": "Markdown",
+    "bold": "Gras",
+    "italic": "Italique",
+    "code": "Code",
+    "codeBlock": "Bloc de code",
+    "bulletList": "Liste à puces",
+    "orderedList": "Liste numérotée"
+  },
+  "captureConfirm": {
+    "title": "Activer la capture intégrale ?",
+    "description": "Chaque réponse de chaque participant sera conservée, avec son pseudo : ce sont des données personnelles (RGPD — informez les participants, purgez à la fin). L’archive de session est aussi bien plus lourde en base. À réserver au suivi individuel (évaluation, certification).",
+    "confirmLabel": "Activer"
+  },
+  "draft": {
+    "restored": "Brouillon restauré — vos modifications non enregistrées ont été retrouvées.",
+    "discard": "Ignorer le brouillon"
+  },
+  "titles": {
+    "login": "Connexion",
+    "dashboard": "Mes quiz",
+    "editor": "Éditeur",
+    "preview": "Aperçu",
+    "feedback": "Avis",
+    "sessions": "Historique",
+    "session": "Salon",
+    "player": "Participant",
+    "control": "Console",
+    "screen": "Projection",
+    "join": "Rejoindre",
+    "live": "Salons ouverts",
+    "templates": "Modèles",
+    "profile": "Mon compte",
+    "template": "Modèle",
+    "instanceMedia": "Médias de l’instance",
+    "admin": "Administration",
+    "setup": "Mise en service",
+    "history": "Séances",
+    "historyRoom": "Salon",
+    "themes": "Thèmes",
+    "theme": "Thème"
+  },
+  "demo": {
+    "banner": "Démo publique — un seul compte animateur partagé par tous les visiteurs ; tout est effacé chaque heure."
+  },
+  "chromiumOnly": "Cette page est conçue pour Chrome, Edge ou un autre navigateur Chromium. Sur ce navigateur, l’envoi et la lecture des vidéos et des audios peuvent mal fonctionner.",
+  "play": "Lire",
+  "pause": "Pause",
+  "position": "Position dans l’audio",
+  "fallback": {
+    "notFoundTitle": "Cette page n’existe pas",
+    "notFoundText": "Le lien est peut-être ancien, ou ce qu’il désignait a été supprimé.",
+    "errorTitle": "Quelque chose s’est mal passé",
+    "errorText": "Cette page a cessé de fonctionner. Ce que vous avez enregistré est en sécurité.",
+    "backHome": "Retour à l’accueil",
+    "tryAgain": "Réessayer"
+  },
+  "stale": "Impossible de relire : ce qui est affiché est la dernière lecture.",
+  "retry": "Réessayer"
+}

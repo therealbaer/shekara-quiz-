@@ -1,0 +1,31 @@
+name: Docker Hub overview
+
+# The Docker Hub repo overview is docker/README.md (not the GitHub README):
+# synced whenever it changes on main, so a fix after a tag still reaches Docker Hub.
+# NB: the description endpoint usually needs the account password or a PAT;
+# a plain read/write access token may be rejected — use a dedicated secret then.
+on:
+  push:
+    branches: [main]
+    paths: [docker/README.md]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dockerhub-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # nothing is pushed from here
+
+      - name: Push README to Docker Hub overview
+        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: fchaussin/quizdock
+          readme-filepath: ./docker/README.md

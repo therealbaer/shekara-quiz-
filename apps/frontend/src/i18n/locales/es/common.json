@@ -1,0 +1,71 @@
+{
+  "loading": "Cargando…",
+  "confirm": "Confirmar",
+  "cancel": "Cancelar",
+  "close": "Cerrar",
+  "quizStatus": {
+    "draft": "Borrador",
+    "ready": "Listo",
+    "archived": "Archivado"
+  },
+  "markdownEditor": {
+    "visual": "Editor visual",
+    "source": "Markdown",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "code": "Código",
+    "codeBlock": "Bloque de código",
+    "bulletList": "Lista con viñetas",
+    "orderedList": "Lista numerada"
+  },
+  "captureConfirm": {
+    "title": "¿Activar la captura completa de respuestas?",
+    "description": "Se guardará cada respuesta de cada participante con su apodo: son datos personales (RGPD — informa a los participantes, purga después). Los archivos de sesión también pesan mucho más en la base de datos. Resérvalo para el seguimiento individual (evaluación, certificación).",
+    "confirmLabel": "Activar"
+  },
+  "draft": {
+    "restored": "Borrador restaurado — se recuperaron tus cambios sin guardar.",
+    "discard": "Descartar el borrador"
+  },
+  "titles": {
+    "login": "Iniciar sesión",
+    "dashboard": "Mis quizzes",
+    "editor": "Editor",
+    "preview": "Vista previa",
+    "feedback": "Opiniones",
+    "sessions": "Historial",
+    "session": "Sala",
+    "player": "Participante",
+    "control": "Consola",
+    "screen": "Proyección",
+    "join": "Unirse",
+    "live": "Salas abiertas",
+    "templates": "Plantillas",
+    "profile": "Mi cuenta",
+    "template": "Plantilla",
+    "instanceMedia": "Medios de la instancia",
+    "admin": "Administración",
+    "setup": "Puesta en marcha",
+    "history": "Sesiones",
+    "historyRoom": "Sala",
+    "themes": "Temas",
+    "theme": "Tema"
+  },
+  "demo": {
+    "banner": "Demo pública — una sola cuenta de anfitrión compartida por todos los visitantes; todo se borra cada hora."
+  },
+  "chromiumOnly": "Esta página está pensada para Chrome, Edge u otro navegador Chromium. En este navegador, el envío y la reproducción de vídeos y audios pueden fallar.",
+  "play": "Reproducir",
+  "pause": "Pausa",
+  "position": "Posición en el audio",
+  "fallback": {
+    "notFoundTitle": "Esta página no existe",
+    "notFoundText": "Puede que el enlace sea antiguo o que lo que señalaba se haya eliminado.",
+    "errorTitle": "Algo ha salido mal",
+    "errorText": "Esta página ha dejado de funcionar. Lo que guardaste está a salvo.",
+    "backHome": "Volver al inicio",
+    "tryAgain": "Reintentar"
+  },
+  "stale": "No se pudo volver a leer: lo que se muestra es la última lectura.",
+  "retry": "Reintentar"
+}

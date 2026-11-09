@@ -1,0 +1,113 @@
+{
+  "status": {
+    "ended": "已結束",
+    "interrupted": "已中斷",
+    "archived": "已歸檔",
+    "lobby": "房間",
+    "in_progress": "進行中"
+  },
+  "duration": {
+    "minutesSeconds": "{{minutes}} 分 {{seconds}} 秒",
+    "seconds": "{{seconds}} 秒"
+  },
+  "list": {
+    "title": "會話歷史",
+    "backToEditor": "返回編輯器",
+    "empty": "該測驗沒有已歸檔的會話。會話結束時，勾選「歸檔本測驗的結果」即可在此找到。",
+    "capture": "記錄",
+    "inRoom_one": "房間 · {{count}} 個測驗",
+    "inRoom_other": "房間 · {{count}} 個測驗",
+    "pin": "PIN {{pin}}",
+    "thDate": "日期",
+    "thStatus": "狀態",
+    "thPlayers": "參與者",
+    "thSuccess": "正確率",
+    "presentIt": "演示此測驗"
+  },
+  "detail": {
+    "notFound": "未找到會話。",
+    "fallbackTitle": "會話",
+    "exportCsv": "匯出 CSV",
+    "history": "歷史",
+    "statParticipants": "玩家",
+    "statSuccessRate": "整體正確率",
+    "statQuestions": "題目",
+    "questionResultsTitle": "各題結果",
+    "thNumber": "#",
+    "thQuestion": "題目",
+    "thAnswers": "回答",
+    "thSuccessRate": "正確率",
+    "thAvgTime": "平均用時",
+    "participantsTitle": "玩家",
+    "noPersonalTracking": "本次會話未記錄任何個人成績：個人追蹤已關閉，僅保留團體的整體結果。",
+    "thRank": "名次",
+    "thNickname": "匿稱",
+    "thScore": "分數",
+    "thCorrect": "正確數",
+    "thStreak": "連勝",
+    "csvGlobal": {
+      "rank": "名次",
+      "nickname": "匿稱",
+      "score": "分數",
+      "correct": "正確數",
+      "answered": "已答",
+      "maxStreak": "最高連勝",
+      "avgTime": "平均用時（秒）",
+      "filenameFallback": "session"
+    },
+    "room": {
+      "intro_one": "本次會話在一個房間中進行：保留了 {{count}} 個測驗，依序進行，參與者只需加入一次。",
+      "intro_other": "本次會話在一個房間中進行：保留了 {{count}} 個測驗，依序進行，參與者只需加入一次。",
+      "thisSession": "本次會話",
+      "standingsTitle": "房間排名",
+      "standingsNote": "依房間中已歸檔的測驗累計。",
+      "noPersonalTracking": "沒有房間排名：至少有一個會話未對參與者進行個人追蹤。",
+      "thQuizzes": "測驗",
+      "exportCsv": "匯出排名 CSV",
+      "csvFilename": "room",
+      "defaultName": "{{host}} 的房間"
+    },
+    "notPlayed": "未進行",
+    "statQuestionsPlayed_one": "已進行 {{count}} / {{total}} 題",
+    "statQuestionsPlayed_other": "已進行 {{count}} / {{total}} 題",
+    "statSuccessOf_one": "{{total}} 個回答中 {{count}} 個正確",
+    "statSuccessOf_other": "{{total}} 個回答中 {{count}} 個正確"
+  },
+  "player": {
+    "notFound": "未找到玩家。",
+    "summary": "第 {{rank}} 名 · {{score}} 分 ·答對 {{correct}}/{{answered}} 題",
+    "exportCsv": "匯出 CSV",
+    "session": "會話",
+    "captureUnavailable": "答題詳細資訊不可用：本會話未啟用完整記錄。僅保留匯總結果。",
+    "answersTitle": "回答",
+    "thNumber": "#",
+    "thQuestion": "題目",
+    "thAnswer": "回答",
+    "thCorrect": "正確",
+    "thPoints": "得分",
+    "thTime": "用時",
+    "correctAria": "正確",
+    "incorrectAria": "錯誤",
+    "noAnswers": "沒有記錄到回答。",
+    "csvPlayer": {
+      "number": "#",
+      "question": "題目",
+      "answer": "回答",
+      "correct": "正確",
+      "points": "得分",
+      "time": "用時（秒）",
+      "yes": "是",
+      "no": "否",
+      "filenameLabel": "player"
+    }
+  },
+  "gatherings": {
+    "title": "場次",
+    "intro": "依房間查看你玩過的內容：連續進行多個測驗的房間佔一行，其排名在一個頁面中；單獨進行的測驗直接通往其報告。",
+    "none": "還沒有進行過：展示一個測驗，結果會出現在這裡。",
+    "thRoom": "房間",
+    "thQuizzes": "測驗",
+    "alone": "單一測驗",
+    "back": "場次"
+  }
+}

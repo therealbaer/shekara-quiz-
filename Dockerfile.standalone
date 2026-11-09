@@ -1,0 +1,80 @@
+#
+# QuizDock ALL-IN-ONE (:standalone) — PostgreSQL + Redis + app in a single
+# container, for a one-command first try / beginner use on Docker Desktop:
+#
+#   docker run -p 18080:3000 -v quizdock:/data fchaussin/quizdock:standalone
+#
+# Reuses the EXACT app artifact from the hardened :latest image (zero drift) and
+# only adds the databases + a tiny supervisor. NOT hardened (Postgres/Redis need
+# to write) and NOT for serious production — use the multi-service compose there.
+
+# Exact app build, already produced by the main image. Pinned to the release tag
+# (release.yml passes X.Y.Z); `latest` only for a local build by hand.
+ARG APP_IMAGE_TAG=latest
+# DS-0001: the tag IS pinned (build-arg, X.Y.Z in CI) — Trivy can't see through the ARG.
+#trivy:ignore:AVD-DS-0001
+FROM fchaussin/quizdock:${APP_IMAGE_TAG} AS app
+
+FROM node:24-bookworm-slim AS runtime
+# The release tag (release.yml passes it): /health reports it, the update check compares it.
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ # Pull Debian security fixes even when the base layer is a few days old.
+ && apt-get upgrade -y --no-install-recommends \
+ && apt-get install -y --no-install-recommends \
+      postgresql postgresql-contrib redis-server tini ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ # npm/corepack/yarn are never invoked at runtime (the app ships its node_modules);
+ # dropping them removes the CVEs of npm's bundled deps (tar, undici, …) from the image.
+ && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*
+
+# Non-root runtime user that owns /data. A NAMED volume mounted at /data inherits
+# this ownership on first init (so Postgres can write its cluster there).
+RUN useradd -u 65532 -m -d /home/quizdock quizdock \
+ && mkdir -p /data/postgres /data/media \
+ && chown -R quizdock:quizdock /data
+
+# App artifact (dist, node_modules, prisma schema/config, built SPA, prisma client),
+# owned by root: the app reads it, never rewrites it.
+COPY --from=app /app /app
+COPY --chown=quizdock:quizdock docker/standalone-entrypoint.sh /usr/local/bin/start.sh
+RUN chmod +x /usr/local/bin/start.sh \
+ # Admin CLI as a plain command: `docker exec quizdock qd <cmd>`.
+ && printf '#!/bin/sh\nexec node /app/dist/cli.js "$@"\n' >/usr/local/bin/qd \
+ && chmod +x /usr/local/bin/qd
+
+# Tells the app it is the all-in-one image, so it can say so where it matters
+# (the limitations shown on a demo instance's home page).
+# CHECKPOINT_DISABLE: `prisma migrate deploy` at start would otherwise report to
+# checkpoint.prisma.io; the server makes no outgoing request of its own accord.
+ENV QUIZDOCK_FLAVOR=standalone \
+    CHECKPOINT_DISABLE=1 \
+    NODE_ENV=production \
+    PORT=3000 \
+    CLIENT_DIR=/app/client \
+    MEDIA_DIR=/data/media \
+    STORE_DIR=/data/store \
+    PGDATA=/data/postgres \
+    DATABASE_URL=postgresql://quizdock@127.0.0.1:5432/quizdock \
+    REDIS_URL=redis://127.0.0.1:6379 \
+    APP_NAME=QuizDock \
+    APP_LANG=en
+
+# Auth *mode* selector (none | oidc), not a credential — Trivy DS-0031 matches on
+# the "AUTH" substring.
+#trivy:ignore:AVD-DS-0031
+ENV AUTH_MODE=none
+
+WORKDIR /app
+USER quizdock
+EXPOSE 3000
+VOLUME ["/data"]
+
+# node is on PATH here (not distroless) → node-based healthcheck. Generous
+# start-period: first boot runs initdb + migrations.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=8 \
+  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/start.sh"]

@@ -1,0 +1,50 @@
+{
+  "title": "範本",
+  "intro": "本實例的主持人作為範本提供的測驗。取用一個會在你的題庫中放入一份獨立副本——可自行重新命名、刪減和演示。之後不會再向你推送任何內容。",
+  "emptyTitle": "還沒有範本",
+  "empty": "本實例尚未提供任何範本。可從標記為「就緒」的測驗提供一個。",
+  "withdraw": "撤下",
+  "questionCount_one": "{{count}} 題",
+  "questionCount_other": "{{count}} 題",
+  "takeFailed": "無法取用該範本的副本。",
+  "withdrawFailed": "無法撤下該範本。",
+  "withdrawConfirm": {
+    "title": "撤下該範本？",
+    "description": "它將離開目錄，不會再被取用。已經取走的副本屬於取用者，不受影響。"
+  },
+  "share": "作為範本提供",
+  "shareConfirm": {
+    "title": "將該測驗作為範本提供？",
+    "description": "一份副本會進入本實例的目錄。其他主持人取用自己的副本並隨意修改；他們的操作絕不會改動你的測驗。之後再次提供會取代該條目，撤回也絕不會刪除已取用的副本。"
+  },
+  "shared": "已作為範本提供（修訂 {{n}}）。",
+  "shareFailed": "無法將該測驗作為範本提供。",
+  "search": "搜尋範本",
+  "sortBy": "排序方式",
+  "sortRecent": "最近提供",
+  "sortTitle": "標題（A–Z）",
+  "sortQuestions": "題目最多",
+  "templateCount_one": "{{count}} 個範本",
+  "templateCount_other": "{{count}} 個範本",
+  "noMatch": "沒有範本符合此搜尋。",
+  "sharedBy": "由 {{name}} 於 {{date}} 提供",
+  "backToCatalogue": "返回範本列表",
+  "slideCount_one": "{{count}} 張投影片",
+  "slideCount_other": "{{count}} 張投影片",
+  "licence": "授權 {{name}}",
+  "notFound": "該範本已不在目錄中。",
+  "takeNeedsHost": "以範本建立測驗是主持人的操作。",
+  "createFrom": "以此建立測驗",
+  "unreadable": "此範本無法完整讀取：建立副本會被拒絕（{{where}}）。",
+  "unreadableItem": "第 {{n}} 項",
+  "unreadableManifest": "其清單",
+  "more": "更多操作",
+  "community": {
+    "title": "社群題庫",
+    "intro": "其他作者發布的測驗。建立獨立副本前，請檢查來源、授權和答案。",
+    "empty": "社群目錄為空。",
+    "unavailable": "部分來源無法載入，請稍後重試。",
+    "source": "來源：{{source}}",
+    "report": "回報問題"
+  }
+}

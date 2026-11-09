@@ -1,0 +1,50 @@
+{
+  "title": "模板",
+  "intro": "本实例的主持人作为模板提供的测验。取用一个会在你的题库中放入一份独立副本——可自行重命名、删减和演示。之后不会再向你推送任何内容。",
+  "emptyTitle": "还没有模板",
+  "empty": "本实例尚未提供任何模板。可从标记为“就绪”的测验提供一个。",
+  "withdraw": "撤下",
+  "questionCount_one": "{{count}} 题",
+  "questionCount_other": "{{count}} 题",
+  "takeFailed": "无法取用该模板的副本。",
+  "withdrawFailed": "无法撤下该模板。",
+  "withdrawConfirm": {
+    "title": "撤下该模板？",
+    "description": "它将离开目录，不会再被取用。已经取走的副本属于取用者，不受影响。"
+  },
+  "share": "作为模板提供",
+  "shareConfirm": {
+    "title": "将该测验作为模板提供？",
+    "description": "一份副本会进入本实例的目录。其他主持人取用自己的副本并随意修改；他们的操作绝不会改动你的测验。之后再次提供会替换该条目，撤回也绝不会删除已取用的副本。"
+  },
+  "shared": "已作为模板提供（修订 {{n}}）。",
+  "shareFailed": "无法将该测验作为模板提供。",
+  "search": "搜索模板",
+  "sortBy": "排序方式",
+  "sortRecent": "最近提供",
+  "sortTitle": "标题（A–Z）",
+  "sortQuestions": "题目最多",
+  "templateCount_one": "{{count}} 个模板",
+  "templateCount_other": "{{count}} 个模板",
+  "noMatch": "没有模板符合此搜索。",
+  "sharedBy": "由 {{name}} 于 {{date}} 提供",
+  "backToCatalogue": "返回模板列表",
+  "slideCount_one": "{{count}} 张幻灯片",
+  "slideCount_other": "{{count}} 张幻灯片",
+  "licence": "许可协议 {{name}}",
+  "notFound": "该模板已不在目录中。",
+  "takeNeedsHost": "以模板创建测验是主持人的操作。",
+  "createFrom": "以此创建测验",
+  "unreadable": "此模板无法完整读取：创建副本会被拒绝（{{where}}）。",
+  "unreadableItem": "第 {{n}} 项",
+  "unreadableManifest": "其清单",
+  "more": "更多操作",
+  "community": {
+    "title": "社区题库",
+    "intro": "其他作者发布的测验。创建独立副本前，请检查来源、许可和答案。",
+    "empty": "社区目录为空。",
+    "unavailable": "部分来源无法加载，请稍后重试。",
+    "source": "来源：{{source}}",
+    "report": "报告问题"
+  }
+}

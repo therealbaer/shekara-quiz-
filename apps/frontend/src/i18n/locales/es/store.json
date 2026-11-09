@@ -1,0 +1,53 @@
+{
+  "title": "Plantillas",
+  "intro": "Los quizzes que los anfitriones de esta instancia han ofrecido como plantillas. Tomar uno coloca una copia independiente en tu banco: tuya para renombrar, recortar y presentar. Después no se te envía nada.",
+  "emptyTitle": "Todavía no hay plantillas",
+  "empty": "Todavía no se ha ofrecido ninguna plantilla en esta instancia. Ofrece una desde un quiz «listo».",
+  "withdraw": "Retirar",
+  "questionCount_one": "{{count}} pregunta",
+  "questionCount_many": "{{count}} preguntas",
+  "questionCount_other": "{{count}} preguntas",
+  "takeFailed": "No se pudo tomar una copia de esta plantilla.",
+  "withdrawFailed": "No se pudo retirar esta plantilla.",
+  "withdrawConfirm": {
+    "title": "¿Retirar esta plantilla?",
+    "description": "Sale del catálogo y nadie volverá a tomarla. Las copias ya tomadas son de sus autores y no se tocan."
+  },
+  "share": "Ofrecer como plantilla",
+  "shareConfirm": {
+    "title": "¿Ofrecer este quiz como plantilla?",
+    "description": "Una copia va al catálogo de esta instancia. Otros anfitriones toman su propia copia y la modifican a su gusto; tu quiz nunca cambia por lo que hagan. Volver a ofrecerlo sustituye la entrada, y retirarla nunca elimina las copias ya tomadas."
+  },
+  "shared": "Ofrecido como plantilla (revisión {{n}}).",
+  "shareFailed": "No se pudo ofrecer este quiz como plantilla.",
+  "search": "Buscar una plantilla",
+  "sortBy": "Ordenar por",
+  "sortRecent": "Ofrecidas recientemente",
+  "sortTitle": "Título (A–Z)",
+  "sortQuestions": "Más preguntas",
+  "templateCount_one": "{{count}} plantilla",
+  "templateCount_many": "{{count}} plantillas",
+  "templateCount_other": "{{count}} plantillas",
+  "noMatch": "Ninguna plantilla coincide con esta búsqueda.",
+  "sharedBy": "ofrecida por {{name}} el {{date}}",
+  "backToCatalogue": "Volver a las plantillas",
+  "slideCount_one": "{{count}} diapositiva",
+  "slideCount_many": "{{count}} diapositivas",
+  "slideCount_other": "{{count}} diapositivas",
+  "licence": "Licencia {{name}}",
+  "notFound": "Esta plantilla ya no está en el catálogo.",
+  "takeNeedsHost": "Crear un quiz a partir de una plantilla es una acción de anfitrión.",
+  "createFrom": "Crear un quiz a partir de esto",
+  "unreadable": "Esta plantilla no se puede leer entera: una copia sería rechazada ({{where}}).",
+  "unreadableItem": "elemento {{n}}",
+  "unreadableManifest": "su manifiesto",
+  "more": "Más acciones",
+  "community": {
+    "title": "Quizzes de la comunidad",
+    "intro": "Quizzes publicados por otros autores. Revisa la fuente, la licencia y las respuestas antes de crear una copia independiente.",
+    "empty": "El catálogo de la comunidad está vacío.",
+    "unavailable": "No se pudieron cargar algunas fuentes. Inténtalo más tarde.",
+    "source": "Fuente: {{source}}",
+    "report": "Informar de un problema"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Şablonlar",
+  "intro": "Bu örnekteki sunucuların şablon olarak sunduğu quizler. Birini almak, bankanıza bağımsız bir kopya koyar — yeniden adlandırmak, kısaltmak ve sunmak size kalır. Sonrasında size hiçbir şey gönderilmez.",
+  "emptyTitle": "Henüz şablon yok",
+  "empty": "Bu örnekte henüz hiçbir şablon sunulmadı. “Hazır” olarak işaretli bir quizden bir şablon sunun.",
+  "withdraw": "Geri çek",
+  "questionCount_one": "{{count}} soru",
+  "questionCount_other": "{{count}} soru",
+  "takeFailed": "Bu şablonun kopyası alınamadı.",
+  "withdrawFailed": "Bu şablon geri çekilemedi.",
+  "withdrawConfirm": {
+    "title": "Bu şablon geri çekilsin mi?",
+    "description": "Şablon katalogdan kaldırılır; yeni kopya alınamaz. Daha önce alınan kopyalar etkilenmez."
+  },
+  "share": "Şablon olarak sun",
+  "shareConfirm": {
+    "title": "Bu quiz şablon olarak sunulsun mu?",
+    "description": "Bu örneğin kataloğuna bir kopya gider. Diğer sunucular kendi kopyalarını alır ve dilediği gibi değiştirir; sizin quiziniz onların yaptıklarından asla etkilenmez. Daha sonra yeniden sunmak kaydı değiştirir; kaydı geri çekmek alınmış kopyaları asla silmez."
+  },
+  "shared": "Şablon olarak sunuldu (revizyon {{n}}).",
+  "shareFailed": "Bu quiz şablon olarak sunulamadı.",
+  "search": "Şablon arayın",
+  "sortBy": "Sırala",
+  "sortRecent": "Son sunulanlar",
+  "sortTitle": "Başlık (A’dan Z’ye)",
+  "sortQuestions": "Çoğu soru",
+  "templateCount_one": "{{count}} şablon",
+  "templateCount_other": "{{count}} şablon",
+  "noMatch": "Bu aramayla eşleşen şablon yok.",
+  "sharedBy": "{{name}} tarafından {{date}} tarihinde sunuldu",
+  "backToCatalogue": "Şablonlara geri dön",
+  "slideCount_one": "{{count}} slayt",
+  "slideCount_other": "{{count}} slayt",
+  "licence": "Lisans: {{name}}",
+  "notFound": "Bu şablon artık katalogda yer almıyor.",
+  "takeNeedsHost": "Bir şablondan quiz oluşturmak bir sunucu eylemidir.",
+  "createFrom": "Bu quizden yeni bir quiz oluştur",
+  "unreadable": "Bu şablonun tamamı okunamıyor: kopyası kabul edilmez ({{where}}).",
+  "unreadableItem": "{{n}}. öğe",
+  "unreadableManifest": "bildirim dosyası",
+  "more": "Diğer işlemler",
+  "community": {
+    "title": "Topluluk quizleri",
+    "intro": "Diğer yazarların yayımladığı quizler. Bağımsız bir kopya almadan önce kaynağı, lisansı ve cevapları kontrol edin.",
+    "empty": "Topluluk kataloğu boş.",
+    "unavailable": "Bazı kaynaklar yüklenemedi. Daha sonra tekrar deneyin.",
+    "source": "Kaynak: {{source}}",
+    "report": "Sorun bildir"
+  }
+}

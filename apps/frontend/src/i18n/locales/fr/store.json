@@ -1,0 +1,53 @@
+{
+  "title": "Modèles",
+  "intro": "Les quiz que les animateurs de cette instance ont proposés comme modèles. En prendre un place une copie indépendante dans votre banque — à vous de la renommer, la couper, la présenter. Rien ne vous sera poussé ensuite.",
+  "emptyTitle": "Aucun modèle pour l’instant",
+  "empty": "Aucun modèle n’a encore été proposé sur cette instance. Proposez-en un depuis un quiz « prêt ».",
+  "withdraw": "Retirer",
+  "questionCount_one": "{{count}} question",
+  "questionCount_many": "{{count}} questions",
+  "questionCount_other": "{{count}} questions",
+  "takeFailed": "Impossible de prendre une copie de ce modèle.",
+  "withdrawFailed": "Impossible de retirer ce modèle.",
+  "withdrawConfirm": {
+    "title": "Retirer ce modèle ?",
+    "description": "Il quitte le catalogue, personne ne le prendra plus. Les copies déjà prises appartiennent à leurs auteurs et ne sont pas touchées."
+  },
+  "share": "Proposer comme modèle",
+  "shareConfirm": {
+    "title": "Proposer ce quiz comme modèle ?",
+    "description": "Une copie part dans le catalogue de cette instance. Les autres animateurs en prennent leur propre copie et la modifient à leur guise ; votre quiz n’est jamais modifié par ce qu’ils en font. Le reproposer remplace l’entrée, et la retirer ne supprime jamais les copies déjà prises."
+  },
+  "shared": "Proposé comme modèle (révision {{n}}).",
+  "shareFailed": "Impossible de proposer ce quiz comme modèle.",
+  "search": "Rechercher un modèle",
+  "sortBy": "Trier par",
+  "sortRecent": "Proposés récemment",
+  "sortTitle": "Titre (A–Z)",
+  "sortQuestions": "Plus de questions",
+  "templateCount_one": "{{count}} modèle",
+  "templateCount_many": "{{count}} modèles",
+  "templateCount_other": "{{count}} modèles",
+  "noMatch": "Aucun modèle ne correspond à cette recherche.",
+  "sharedBy": "proposé par {{name}} le {{date}}",
+  "backToCatalogue": "Retour aux modèles",
+  "slideCount_one": "{{count}} diapositive",
+  "slideCount_many": "{{count}} diapositives",
+  "slideCount_other": "{{count}} diapositives",
+  "licence": "Licence {{name}}",
+  "notFound": "Ce modèle n’est plus dans le catalogue.",
+  "takeNeedsHost": "Créer un quiz à partir d’un modèle est une action d’animateur.",
+  "createFrom": "Créer un quiz à partir de ceci",
+  "unreadable": "Ce modèle ne se lit pas en entier : une copie serait refusée ({{where}}).",
+  "unreadableItem": "élément {{n}}",
+  "unreadableManifest": "son manifeste",
+  "more": "Plus d’actions",
+  "community": {
+    "title": "Quiz de la communauté",
+    "intro": "Quiz publiés par d’autres auteurs. Vérifiez la source, la licence et les réponses avant de prendre une copie indépendante.",
+    "empty": "Le catalogue communautaire est vide.",
+    "unavailable": "Certaines sources sont indisponibles. Réessayez plus tard.",
+    "source": "Source : {{source}}",
+    "report": "Signaler un problème"
+  }
+}

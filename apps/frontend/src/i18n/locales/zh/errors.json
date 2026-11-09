@@ -1,0 +1,248 @@
+{
+  "auth": {
+    "required": "需要身份验证。",
+    "login_failed": "登录未能完成，请重试。",
+    "cross_origin": "此请求并非来自本应用的页面。",
+    "host_required": "需要主持人角色。",
+    "host_only": "此操作仅限主持人：管理员管理实例，不进行主持。",
+    "admin_required": "需要管理员角色。",
+    "oidc_disabled": "此实例未启用身份提供方登录。"
+  },
+  "host": {
+    "auth_required": "需要主持人身份验证。",
+    "forbidden": "你不是此房间的主持人。"
+  },
+  "quiz": {
+    "not_found": "未找到测验。",
+    "not_ready": "测验必须处于“就绪”状态才能进行（RG-02）。",
+    "empty": "测验没有任何题目。",
+    "requires_question": "测验至少需要一道题目才能变为“就绪”（RG-02）。",
+    "transition_forbidden": "禁止的状态转换：{{from}} → {{target}}。",
+    "in_use": "此测验正在某个房间中进行：请先关闭房间。",
+    "item_not_in_quiz": "此项目已不属于该测验：请刷新页面。",
+    "reorder_incomplete": "提交的顺序缺少部分项目：请刷新页面后重试。",
+    "incomplete_other": "有 {{count}} 个步骤未完成：请完成后再发布测验。"
+  },
+  "session": {
+    "not_found": "未找到房间或房间已关闭。",
+    "ended": "房间已关闭。",
+    "banned": "你已被主持人移出此房间。",
+    "join_required": "请先加入房间再作答。",
+    "already_joined": "你已经在这个房间里了。",
+    "already_started": "测验已经开始。",
+    "quiz_required": "请先选择测验。",
+    "reveal_required": "仅在揭晓答案后才能执行该操作。",
+    "timer_not_adjustable": "仅在答题进行中才能调整计时器。",
+    "snapshot_not_found": "未找到会话快照。",
+    "capture_locked": "完整记录只能在测验开始前更改。",
+    "options_locked": "这些选项只能在测验开始前更改。",
+    "join_url_invalid": "加入地址无效（应为 http(s)://主机[:端口]）。",
+    "archive_quiz_gone": "测验在进行中被删除：结束时没有归档。",
+    "locked": "此房间不再接受新的参与者。",
+    "open_access_forbidden": "此服务器不允许开放访问。",
+    "open_access_guests_only": "开放访问时参与者没有账号：没有个人跟踪，也不使用账号名称。",
+    "next_quiz_unavailable": "此测验不能作为本房间的下一个测验。",
+    "next_quiz_from_lobby": "下一个测验在房间中选择。",
+    "review_unavailable": "只能在两道题之间回看已进行的步骤。",
+    "step_not_played": "此步骤尚未进行。"
+  },
+  "participant": {
+    "not_found": "未找到玩家。"
+  },
+  "nickname": {
+    "taken": "此昵称在本房间中已被使用。",
+    "invalid_length": "昵称长度必须在 {{min}} 到 {{max}} 个字符之间。"
+  },
+  "pin": {
+    "unavailable": "无法分配 PIN，请重试。",
+    "too_many_attempts": "此地址输入错误的 PIN 次数过多。请一分钟后再试。"
+  },
+  "media": {
+    "unsupported_type": "不支持的格式：图片、MP4 视频（H.264）或音频文件（MP3、M4A）。编辑器会转换此浏览器能读取的其他文件；不接受 SVG。",
+    "file_missing": "缺少文件（“file”字段）。",
+    "file_too_large": "文件过大（此类媒体最大 {{maxMb}} MB）。",
+    "image_too_large": "这张图片太大（最多 {{maxMp}} 百万像素）。",
+    "not_found": "未找到媒体。",
+    "demo_disabled": "演示实例已禁用媒体上传。",
+    "video_with_audio": "视频自带音频：请移除音轨或视频。",
+    "wrong_kind": "此媒体类型与该位置不符。",
+    "embeds_disabled": "此实例已关闭 YouTube 和 Vimeo 视频。",
+    "invalid": "题目的媒体无效。",
+    "quicktime": "不接受 QuickTime 文件（.mov）。请将视频导出为 MP4（H.264），例如使用 HandBrake（handbrake.fr）。",
+    "unsupported_video_codec": "不支持的视频编码（{{codec}}）。只有 H.264 可在所有设备播放。iPhone 拍摄的视频通常为 HEVC：请转换为 MP4 H.264，例如使用 HandBrake（handbrake.fr），或将相机设置为“兼容性最佳”。",
+    "unsupported_audio_codec": "此视频的音频（{{codec}}）不是 AAC。请重新导出为 MP4 H.264 + AAC，例如使用 HandBrake（handbrake.fr）。",
+    "no_video_track": "此文件不含视频。仅有音频时请使用音频栏位。",
+    "unreadable_mp3": "无法读取此音频文件：文件可能已损坏。",
+    "metadata_invalid": "对音频的测量数据无效（{{field}}）。请重新上传。",
+    "cannot_read": "此浏览器无法读取该文件。请换一个浏览器，或先用专用工具转换（视频用 HandBrake，音频用 Audacity）。",
+    "cannot_convert_video": "此浏览器无法将该视频转换为 MP4 H.264。请使用 Chrome、Edge 或 Safari，或先用 HandBrake（handbrake.fr）转换。",
+    "cannot_convert_audio": "此浏览器无法将该音频转换为 AAC。请换一个浏览器，或先用 Audacity（audacityteam.org）转换。",
+    "too_long": "即使压缩后也超出此类媒体 {{maxMb}} MB 的上限。请先剪短。",
+    "canceled": "转换已取消。",
+    "in_use": "此媒体仍被测验或游戏使用：请先从那里移除。",
+    "playing": "某个房间正在播放此媒体：请在其关闭后重试。",
+    "not_adopted_yet": "此文件正在移至共享存储：请稍后重试。",
+    "embed_bounds": "视频的开始和结束时间不匹配：结束必须在开始之后。"
+  },
+  "import": {
+    "file_missing": "缺少文件（“file”字段）。",
+    "invalid_bundle": "这不是 QuizDock 包（quiz.json + media/，zip 压缩）。",
+    "bundle_too_large": "该包解压后过大，或包含的文件过多。",
+    "media_missing": "媒体“{{path}}”被引用但不在包中。",
+    "media_unsupported": "不支持的媒体“{{path}}”（png、jpg、gif、webp、avif、mp3、ogg、wav、m4a）。",
+    "invalid_item": "包中第 {{item}} 项无效（{{field}}）。",
+    "kahoot_template": "请使用只有一个工作表的原始 Kahoot 电子表格模板（.xlsx）。",
+    "kahoot_empty": "没有有效题目。请检查第 {{row}} 行和 Kahoot 模板。",
+    "file_too_large": "文件过大，无法导入（最多 {{maxMb}} MB）。"
+  },
+  "question": {
+    "not_in_quiz": "该题目不属于本测验。",
+    "invalid_permutation": "位置必须构成 0..n-1 的排列。",
+    "reorder_incomplete": "重新排序必须包含测验的所有题目。",
+    "not_found": "未找到题目。",
+    "accepted_answers": {
+      "not_allowed": "只有输入答案的题目才有可接受答案。",
+      "required": "请至少添加一个可接受答案。"
+    },
+    "image": {
+      "alt_required": "请为看不到图片的人描述这张图片。",
+      "count": "图片选择题需要 2 张或 4 张图片。",
+      "no_text": "图片答案不含文字。",
+      "no_visual": "图片选择题没有自己的图片或视频：它的答案就是图片。",
+      "picture_required": "请为这个答案选择一张图片。"
+    },
+    "incomplete_in_ready_quiz": "此测验已发布：请先改回草稿，才能保存未完成的题目。",
+    "multi_select": {
+      "not_allowed": "多张正确图片仅适用于图片选择题。"
+    },
+    "numeric": {
+      "not_allowed": "只有数字题才有目标值和容差。",
+      "tolerance_required": "请设置容差（0 表示精确数字）。",
+      "value_required": "请设置要猜的数字。"
+    },
+    "options": {
+      "not_allowed": "此题型没有可供选择的答案。",
+      "one_correct": "请勾选正确答案。",
+      "some_correct": "请至少勾选一个正确答案。",
+      "not_enough": "请至少添加 2 个答案。"
+    },
+    "ordering": {
+      "positions": "每个答案在正确顺序中都需要自己的位置。"
+    },
+    "poll": {
+      "no_correct": "投票没有正确答案。"
+    },
+    "prompt": {
+      "required": "请写下题目，或添加提出问题的图片或音频。"
+    },
+    "scoring": {
+      "not_available": "此计分方式不适用于该题型。"
+    },
+    "true_false": {
+      "two_options": "判断题需要恰好 2 个答案。"
+    }
+  },
+  "validation": "部分字段无效。",
+  "internal": "内部错误。",
+  "error": "发生了错误。",
+  "host_seat": {
+    "taken": "主持人席位已被占用。",
+    "manager_forbidden": "管理员不会占用主持席位。",
+    "local_only": "只有本地模式才有主持人席位。",
+    "already_host": "你已经是主持人：无需占用席位。"
+  },
+  "store": {
+    "demo_disabled": "演示实例上无法提供模板。",
+    "not_ready": "只有标记为“就绪”的测验才能作为模板提供。",
+    "license_required": "作为模板提供前请设置许可：模板就是为了被重复使用，条款会随之一起传递。",
+    "entry_not_found": "该模板已不在目录中。",
+    "not_yours": "只有作者或管理员才能撤下模板。",
+    "invalid_id": "模板标识无效。",
+    "index_unreadable": "无法读取目录索引，请联系管理员。"
+  },
+  "publication": {
+    "slug_invalid": "短名称只能包含小写字母、数字和连字符。",
+    "not_ready": "只有已就绪的测验才能导出以发布。",
+    "license": "导出以发布前请选择许可协议（CC0、CC BY 或 CC BY-SA）。",
+    "language": "测验语言无效。",
+    "tags": "导出以发布前请至少添加一个标签。",
+    "too_large": "测验对社区目录来说过大。"
+  },
+  "slide": {
+    "two_sounds": "一张幻灯片一次只播放一段音频：请将视频静音或移除其音频。",
+    "background_conflict": "背景只能是图片或渐变，不能同时使用。",
+    "empty": "幻灯片没有任何内容：请添加标题、文字、图片、背景或视频。",
+    "not_found": "此幻灯片已不存在：它已被删除。",
+    "incomplete_in_ready_quiz": "此测验已发布：请先改回草稿，才能保存不显示任何内容的幻灯片。"
+  },
+  "record": {
+    "not_found": "该项目已不存在：在此期间已被删除。",
+    "conflict": "有人同时进行了保存，请重试。",
+    "invalid_reference": "引用的内容已不存在。"
+  },
+  "mcp": {
+    "busy": "已有导入正在进行。请等待其完成。",
+    "import_failed": "无法导入测验。请检查服务器日志。",
+    "rate_limit": "连接器请求过多。请一分钟后重试。"
+  },
+  "community": {
+    "disabled": "社区题库已禁用。",
+    "download_failed": "无法下载或验证测验。",
+    "busy": "社区题库繁忙，请稍后重试。"
+  },
+  "admin": {
+    "unknown_operation": "未知的管理操作。",
+    "forbidden": "需要管理员角色。",
+    "scope_read": "本实例的网页管理为只读（ADMIN_WEB_SCOPE=read）。",
+    "local_mode_token": "本地模式：请提供管理令牌（ADMIN_TOKEN）后再进行更改。",
+    "locked": "被 ADMIN_LOCK 锁定：{{keys}}。",
+    "critical": "关键设置永远不能通过网页更改。",
+    "invalid_params": "参数无效：{{message}}",
+    "confirmation_invalid": "确认已过期：请重试。",
+    "dry_run_unsupported": "此操作无法预览。",
+    "not_found": "未找到：{{message}}",
+    "conflict": "目前无法执行：{{message}}",
+    "timeout": "操作耗时过长。",
+    "failed": "操作失败：{{message}}",
+    "too_many_requests": "尝试次数过多：请稍候。",
+    "demo_read_only": "这是公开演示：管理界面仅供查看。"
+  },
+  "setup": {
+    "token_invalid": "此初始化令牌无效（错误、已使用或已过期）：运行 `qd setup.token` 获取新令牌。",
+    "session_invalid": "初始化会话已结束：请提供新的初始化令牌。",
+    "too_many_attempts": "错误令牌过多：请等待一刻钟。"
+  },
+  "request": {
+    "too_large": "对服务器来说太大：请求被拒绝（超出其大小限制）。"
+  },
+  "theme": {
+    "not_found": "未找到主题。",
+    "not_owner": "只有其所有者或管理员可以修改此主题。",
+    "in_use": "此主题仍被测验使用（{{count}}）：请先为它们更换主题。",
+    "is_default": "这是实例的默认主题：请先选择另一个默认主题。",
+    "invalid_media": "此主题的某个文件缺失，或其类型与所在位置不符。",
+    "ref_one_of": "请选择内置主题或主题库中的主题，不能同时选择。",
+    "icon_invalid": "此文件不是可读取的 SVG 图标。",
+    "icon_not_square": "图标必须是正方形（viewBox 的宽高相等）。",
+    "icon_empty": "此图标未绘制任何形状。",
+    "icon_too_large": "图标过大（最大 {{maxKb}} KB）。",
+    "font_invalid": "此文件不是完整的 WOFF2 字体。",
+    "font_too_large": "字体过大（最大 {{maxMb}} MB）。",
+    "unknown": "此实例不认识该包中的主题：测验将使用默认主题。",
+    "fallback": "无法使用该包中主题的某个文件：测验将使用其来源主题。",
+    "unknown_icon": "此图标不在图标库中。",
+    "unknown_picture": "此图片不是 QuizDock 自带的图片。"
+  },
+  "background": {
+    "image_and_gradient": "背景是图片或渐变，不能两者兼有。",
+    "mode_required": "请选择图片的排布方式。"
+  },
+  "selection": {
+    "not_found": "未找到选集。",
+    "nothing_playable": "该选集中没有可演示的测验。",
+    "too_many_quizzes": "一个选集最多包含 50 个测验。",
+    "duplicate_quiz": "一个测验在选集中只能出现一次。",
+    "quiz_not_found": "无法添加该测验：它既不是你的，也未与你共享。",
+    "nothing_to_save": "这个房间没有演示过可保存到选集的测验。"
+  }
+}

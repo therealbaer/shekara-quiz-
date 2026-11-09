@@ -1,0 +1,175 @@
+name: quiz-dock
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-live}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-live}
+      POSTGRES_DB: ${POSTGRES_DB:-quizdock}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-live} -d ${POSTGRES_DB:-quizdock}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+
+  # IdP OIDC d'exemple (dev) : démarré uniquement avec --profile keycloak (AUTH_MODE=oidc).
+  # N'importe quel fournisseur OpenID Connect peut le remplacer via les variables OIDC_*.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.5
+    profiles: ['keycloak']
+    command: ['start-dev', '--import-realm']
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+      KC_HEALTH_ENABLED: 'true'
+      # One public name for the browser and the tokens' issuer, whatever address
+      # asks; the backend reaches the token endpoint over the internal network.
+      KC_HOSTNAME: ${KEYCLOAK_PUBLIC_URL:-http://localhost:${KEYCLOAK_PORT:-18080}}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
+      KEYCLOAK_APP_URL: ${KEYCLOAK_APP_URL:-http://localhost:18081}
+      KEYCLOAK_DEV_URL: ${KEYCLOAK_DEV_URL:-http://localhost:15173}
+      KEYCLOAK_HOST_PASSWORD: animateur
+      KEYCLOAK_PLAYER_PASSWORD: participant
+    ports:
+      - '${KEYCLOAK_BIND:-127.0.0.1}:${KEYCLOAK_PORT:-18080}:8080' # this computer only by default (admin/admin)
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
+    networks: [internal, public]
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: runtime
+    environment:
+      # As the release's Compose files say it (see docker-compose.prod.yml).
+      QUIZDOCK_FILES: '3'
+      NODE_ENV: production
+      PORT: '3000'
+      AUTH_MODE: ${AUTH_MODE:-none}
+      # Démo publique (garde-fous, indépendant de AUTH_MODE) — cf. https://quizdock.github.io/docs/operator/configuration/
+      DEMO_MODE: ${DEMO_MODE:-false}
+      # The public demo's audience counter (tools/demo-stats); empty: nothing counted.
+      DEMO_STATS_URL: ${DEMO_STATS_URL:-}
+      DEMO_STATS_TOKEN: ${DEMO_STATS_TOKEN:-}
+      DATABASE_URL: postgres://${POSTGRES_USER:-live}:${POSTGRES_PASSWORD:-live}@postgres:5432/${POSTGRES_DB:-quizdock}
+      REDIS_URL: redis://redis:6379
+      # Médias stockés sur un volume local et servis par le backend (proxy).
+      MEDIA_DIR: /data/media
+      STORE_DIR: /data/store
+      MEDIA_MAX_BYTES: ${MEDIA_MAX_BYTES:-10485760}
+      MEDIA_MAX_VIDEO_MB: ${MEDIA_MAX_VIDEO_MB:-50}
+      MEDIA_MAX_AUDIO_MB: ${MEDIA_MAX_AUDIO_MB:-10}
+      IMPORT_MAX_BYTES: ${IMPORT_MAX_BYTES:-52428800}
+      QUIZ_STORE_URL: ${QUIZ_STORE_URL:-}
+      QUIZ_STORE_HOSTS: ${QUIZ_STORE_HOSTS-github.com,release-assets.githubusercontent.com}
+      UPDATE_CHECK: ${UPDATE_CHECK:-true}
+      # The release this stack passes for (an image sets it at build): APP_VERSION=0.12.0
+      # shows the administration's update notice.
+      APP_VERSION: ${APP_VERSION:-dev}
+      PUBLICATION_MAX_MB: ${PUBLICATION_MAX_MB:-20}
+      MEDIA_LIBRARY_LINKS: ${MEDIA_LIBRARY_LINKS:-}
+      GAME_AUTO_ADVANCE_MS: ${GAME_AUTO_ADVANCE_MS:-5000}
+      LIVE_MOTION: ${LIVE_MOTION:-on}
+      GAME_READ_DELAY_MS: ${GAME_READ_DELAY_MS:-3000}
+      GAME_ALL_ANSWERED_DELAY_MS: ${GAME_ALL_ANSWERED_DELAY_MS:-1000}
+      GAME_MEDIA_WAIT_S: ${GAME_MEDIA_WAIT_S:-10}
+      # The instance's name, language, logo and feedback link: the backend serves them
+      # in /config.js (the nginx frontend only names the installed app's manifest).
+      APP_NAME: ${APP_NAME:-QuizDock}
+      APP_LANG: ${APP_LANG:-en}
+      APP_LOGO_URL: ${APP_LOGO_URL:-}
+      APP_FEEDBACK_URL: ${APP_FEEDBACK_URL:-}
+      # Adresse des invitations (QR, lien) proposée à l'animateur ; IP LAN si le conteneur ne voit pas l'hôte.
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-}
+      HOST_LAN_IPS: ${HOST_LAN_IPS:-}
+      # Administration: what the web may change (read | write), what it never may.
+      ADMIN_WEB_SCOPE: ${ADMIN_WEB_SCOPE:-read}
+      ADMIN_LOCK: ${ADMIN_LOCK:-}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      ADMIN_OVERRIDES: ${ADMIN_OVERRIDES:-apply}
+      # Auth OIDC (utilisé seulement si AUTH_MODE=oidc). En Docker, l'issuer (host
+      # vu par le navigateur) diffère de l'URI JWKS (host interne) — d'où deux
+      # variables. Les défauts ciblent l'IdP d'exemple du profil `keycloak`.
+      OIDC_ISSUER: ${OIDC_ISSUER:-http://localhost:${KEYCLOAK_PORT:-18080}/realms/quiz-dock}
+      # The backend reaches the example IdP on the internal network.
+      OIDC_INTERNAL_URL: ${OIDC_INTERNAL_URL:-http://keycloak:8080}
+      OIDC_JWKS_URI: ${OIDC_JWKS_URI:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-quiz-dock-frontend}
+      OIDC_SCOPE: ${OIDC_SCOPE:-}
+      OIDC_ROLES_CLAIM: ${OIDC_ROLES_CLAIM:-roles}
+      OIDC_NAME_CLAIM: ${OIDC_NAME_CLAIM:-}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      ALLOW_ANONYMOUS_PARTICIPANTS: ${ALLOW_ANONYMOUS_PARTICIPANTS:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - mediadata:/data/media
+      - storedata:/data/store
+    ports:
+      - '${BACKEND_PORT:-13000}:3000'
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q -O - http://127.0.0.1:3000/health || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # --- Durcissement (non destructif, niveau runtime) ---
+    security_opt: ['no-new-privileges:true']
+    cap_drop: ['ALL'] # node écoute sur 3000 (>1024) : aucune capability requise
+    read_only: true # FS racine en lecture seule…
+    tmpfs: ['/tmp'] # …sauf /tmp ; les envois restent en mémoire, les médias vont sur le volume
+    networks: [internal, public]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+      target: runtime
+    environment:
+      # The installed app's name and language (manifest); /config.js is the backend's.
+      APP_NAME: ${APP_NAME:-QuizDock}
+      APP_LANG: ${APP_LANG:-en}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - '${FRONTEND_PORT:-18081}:8080'
+    volumes:
+      # Override logo + CSS sans rebuild (remplace les fichiers servis).
+      - ./branding:/usr/share/nginx/html/branding:ro
+    # --- Durcissement : nginx-unprivileged tourne en uid 101 et écoute :8080
+    # (> 1024) → aucune capability requise, pas d'escalade.
+    security_opt: ['no-new-privileges:true']
+    cap_drop: ['ALL']
+    networks: [public]
+
+volumes:
+  pgdata:
+  redisdata:
+  mediadata:
+  storedata:
+
+networks:
+  internal:
+  public:

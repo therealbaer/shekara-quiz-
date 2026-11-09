@@ -1,0 +1,248 @@
+{
+  "auth": {
+    "required": "需要身份驗證。",
+    "login_failed": "登入未能完成，請再試一次。",
+    "cross_origin": "此請求並非來自本應用程式的頁面。",
+    "host_required": "需要主持人角色。",
+    "host_only": "此操作僅限主持人：管理員管理執行個體，不進行主持。",
+    "admin_required": "需要管理員角色。",
+    "oidc_disabled": "此執行個體未啟用身分提供者登入。"
+  },
+  "host": {
+    "auth_required": "需要主持人身份驗證。",
+    "forbidden": "你不是此房間的主持人。"
+  },
+  "quiz": {
+    "not_found": "未找到測驗。",
+    "not_ready": "測驗必須處於「就緒」狀態才能進行（RG-02）。",
+    "empty": "測驗沒有任何題目。",
+    "requires_question": "測驗至少需要一道題目才能變為「就緒」（RG-02）。",
+    "transition_forbidden": "禁止的狀態轉換：{{from}} → {{target}}。",
+    "in_use": "此測驗正在某個房間中進行：請先關閉房間。",
+    "item_not_in_quiz": "此項目已不屬於該測驗：請重新整理頁面。",
+    "reorder_incomplete": "送出的順序缺少部分項目：請重新整理頁面後再試。",
+    "incomplete_other": "有 {{count}} 個步驟未完成：請完成後再發布測驗。"
+  },
+  "session": {
+    "not_found": "未找到房間或房間已關閉。",
+    "ended": "房間已關閉。",
+    "banned": "你已被主持人移出此房間。",
+    "join_required": "請先加入房間再作答。",
+    "already_joined": "你已經在這個房間裡了。",
+    "already_started": "測驗已經開始。",
+    "quiz_required": "請先選擇測驗。",
+    "reveal_required": "僅在揭曉答案後才能執行該操作。",
+    "timer_not_adjustable": "僅在答題進行中才能調整計時器。",
+    "snapshot_not_found": "未找到會話快照。",
+    "capture_locked": "完整記錄只能在測驗開始前更改。",
+    "options_locked": "這些選項只能在測驗開始前更改。",
+    "join_url_invalid": "加入位址無效（應為 http(s)://主機[:連接埠]）。",
+    "archive_quiz_gone": "測驗在進行中被刪除：結束時沒有歸檔。",
+    "locked": "此房間不再接受新的參與者。",
+    "open_access_forbidden": "此伺服器不允許開放存取。",
+    "open_access_guests_only": "開放存取時參與者沒有帳號：沒有個人追蹤，也不使用帳號名稱。",
+    "next_quiz_unavailable": "此測驗不能作為本房間的下一個測驗。",
+    "next_quiz_from_lobby": "下一個測驗在房間中選擇。",
+    "review_unavailable": "只能在兩道題之間回看已進行的步驟。",
+    "step_not_played": "此步驟尚未進行。"
+  },
+  "participant": {
+    "not_found": "未找到玩家。"
+  },
+  "nickname": {
+    "taken": "此匿稱在本房間中已被使用。",
+    "invalid_length": "匿稱長度必須在 {{min}} 到 {{max}} 個字元之間。"
+  },
+  "pin": {
+    "unavailable": "無法分配 PIN，請重試。",
+    "too_many_attempts": "此位址輸入錯誤的 PIN 次數過多。請一分鐘後再試。"
+  },
+  "media": {
+    "unsupported_type": "不支援的格式：圖片、MP4 影片（H.264）或音訊檔（MP3、M4A）。編輯器會轉換此瀏覽器能讀取的其他檔案；不接受 SVG。",
+    "file_missing": "缺少文件（「file」欄位）。",
+    "file_too_large": "檔案過大（此類媒體上限 {{maxMb}} MB）。",
+    "image_too_large": "這張圖片太大（最多 {{maxMp}} 百萬像素）。",
+    "not_found": "未找到媒體。",
+    "demo_disabled": "示範實例已停用媒體上傳。",
+    "video_with_audio": "影片本身已有音訊：請移除音軌或影片。",
+    "wrong_kind": "此媒體類型與該位置不符。",
+    "embeds_disabled": "此執行個體已停用 YouTube 與 Vimeo 影片。",
+    "invalid": "題目的媒體無效。",
+    "quicktime": "不接受 QuickTime 檔案（.mov）。請將影片匯出為 MP4（H.264），例如使用 HandBrake（handbrake.fr）。",
+    "unsupported_video_codec": "不支援的影片編碼（{{codec}}）。只有 H.264 能在所有裝置播放。iPhone 拍攝的影片通常是 HEVC：請轉換為 MP4 H.264，例如使用 HandBrake（handbrake.fr），或將相機設定為「最相容」。",
+    "unsupported_audio_codec": "此影片的音訊（{{codec}}）不是 AAC。請重新匯出為 MP4 H.264 + AAC，例如使用 HandBrake（handbrake.fr）。",
+    "no_video_track": "此檔案不含影片。只有音訊時請使用音訊欄位。",
+    "unreadable_mp3": "無法讀取此音訊檔：檔案可能已損毀。",
+    "metadata_invalid": "對音訊的量測資料無效（{{field}}）。請重新上傳。",
+    "cannot_read": "此瀏覽器無法讀取這個檔案。請改用其他瀏覽器，或先用專用工具轉換（影片用 HandBrake，音訊用 Audacity）。",
+    "cannot_convert_video": "此瀏覽器無法將這段影片轉換為 MP4 H.264。請使用 Chrome、Edge 或 Safari，或先用 HandBrake（handbrake.fr）轉換。",
+    "cannot_convert_audio": "此瀏覽器無法將這段音訊轉換為 AAC。請改用其他瀏覽器，或先用 Audacity（audacityteam.org）轉換。",
+    "too_long": "即使壓縮後也超出此類媒體 {{maxMb}} MB 的上限。請先剪短。",
+    "canceled": "已取消轉換。",
+    "in_use": "這個媒體仍被測驗或遊戲使用：請先從那裡移除。",
+    "playing": "某個房間正在播放此媒體：請在其關閉後重試。",
+    "not_adopted_yet": "這個檔案正在移至共用儲存空間：請稍後再試。",
+    "embed_bounds": "影片的開始與結束時間不符：結束必須在開始之後。"
+  },
+  "import": {
+    "file_missing": "缺少檔案（「file」欄位）。",
+    "invalid_bundle": "這不是 QuizDock 套件（quiz.json + media/，zip 壓縮）。",
+    "bundle_too_large": "此套件解壓縮後過大，或包含的檔案過多。",
+    "media_missing": "媒體「{{path}}」被引用但不在套件中。",
+    "media_unsupported": "不支援的媒體「{{path}}」（png、jpg、gif、webp、avif、mp3、ogg、wav、m4a）。",
+    "invalid_item": "套件中第 {{item}} 項無效（{{field}}）。",
+    "kahoot_template": "請使用只有一個工作表的原始 Kahoot 試算表範本（.xlsx）。",
+    "kahoot_empty": "沒有有效題目。請檢查第 {{row}} 列和 Kahoot 範本。",
+    "file_too_large": "檔案過大，無法匯入（最多 {{maxMb}} MB）。"
+  },
+  "question": {
+    "not_in_quiz": "該題目不屬於本測驗。",
+    "invalid_permutation": "位置必須構成 0..n-1 的排列。",
+    "reorder_incomplete": "重新排序必須包含測驗的所有題目。",
+    "not_found": "未找到題目。",
+    "accepted_answers": {
+      "not_allowed": "只有輸入答案的題目才有可接受答案。",
+      "required": "請至少新增一個可接受答案。"
+    },
+    "image": {
+      "alt_required": "請為看不到圖片的人描述這張圖片。",
+      "count": "圖片選擇題需要 2 張或 4 張圖片。",
+      "no_text": "圖片答案不含文字。",
+      "no_visual": "圖片選擇題沒有自己的圖片或影片：它的答案就是圖片。",
+      "picture_required": "請為這個答案選擇一張圖片。"
+    },
+    "incomplete_in_ready_quiz": "此測驗已發布：請先改回草稿，才能儲存未完成的題目。",
+    "multi_select": {
+      "not_allowed": "多張正確圖片僅適用於圖片選擇題。"
+    },
+    "numeric": {
+      "not_allowed": "只有數字題才有目標值和容許誤差。",
+      "tolerance_required": "請設定容許誤差（0 表示精確數字）。",
+      "value_required": "請設定要猜的數字。"
+    },
+    "options": {
+      "not_allowed": "此題型沒有可供選擇的答案。",
+      "one_correct": "請勾選正確答案。",
+      "some_correct": "請至少勾選一個正確答案。",
+      "not_enough": "請至少新增 2 個答案。"
+    },
+    "ordering": {
+      "positions": "每個答案在正確順序中都需要自己的位置。"
+    },
+    "poll": {
+      "no_correct": "投票沒有正確答案。"
+    },
+    "prompt": {
+      "required": "請寫下題目，或新增提出問題的圖片或音訊。"
+    },
+    "scoring": {
+      "not_available": "此計分方式不適用於該題型。"
+    },
+    "true_false": {
+      "two_options": "是非題需要恰好 2 個答案。"
+    }
+  },
+  "validation": "部分欄位無效。",
+  "internal": "內部錯誤。",
+  "error": "發生了錯誤。",
+  "host_seat": {
+    "taken": "主持人席位已被佔用。",
+    "manager_forbidden": "管理員不會占用主持席位。",
+    "local_only": "只有本機模式才有主持人席位。",
+    "already_host": "你已經是主持人：無需佔用席位。"
+  },
+  "store": {
+    "demo_disabled": "示範執行個體上無法提供範本。",
+    "not_ready": "只有標記為「就緒」的測驗才能作為範本提供。",
+    "license_required": "作為範本提供前請設定授權：範本就是為了被重複使用，條款會隨之一起傳遞。",
+    "entry_not_found": "該範本已不在目錄中。",
+    "not_yours": "只有作者或管理員才能撤下範本。",
+    "invalid_id": "範本識別碼無效。",
+    "index_unreadable": "無法讀取目錄索引，請聯絡管理員。"
+  },
+  "publication": {
+    "slug_invalid": "短名稱只能包含小寫字母、數字與連字號。",
+    "not_ready": "只有已就緒的測驗才能匯出以發布。",
+    "license": "匯出以發布前請選擇授權條款（CC0、CC BY 或 CC BY-SA）。",
+    "language": "測驗語言無效。",
+    "tags": "匯出以發布前請至少新增一個標籤。",
+    "too_large": "測驗對社群目錄來說過大。"
+  },
+  "slide": {
+    "two_sounds": "一張簡報一次只播放一段音訊：請將影片靜音或移除其音訊。",
+    "background_conflict": "背景只能是圖片或漸層，不能同時使用。",
+    "empty": "投影片沒有任何內容：請加入標題、文字、圖片、背景或影片。",
+    "not_found": "此投影片已不存在：它已被刪除。",
+    "incomplete_in_ready_quiz": "此測驗已發布：請先改回草稿，才能儲存不顯示任何內容的投影片。"
+  },
+  "record": {
+    "not_found": "此項目已不存在：在此期間已被刪除。",
+    "conflict": "有人同時進行了儲存，請再試一次。",
+    "invalid_reference": "引用的內容已不存在。"
+  },
+  "mcp": {
+    "busy": "已有匯入正在進行。請等待其完成。",
+    "import_failed": "無法匯入測驗。請檢查伺服器紀錄。",
+    "rate_limit": "連接器請求過多。請一分鐘後重試。"
+  },
+  "community": {
+    "disabled": "社群題庫已停用。",
+    "download_failed": "無法下載或驗證測驗。",
+    "busy": "社群題庫忙碌，請稍後重試。"
+  },
+  "admin": {
+    "unknown_operation": "未知的管理操作。",
+    "forbidden": "需要管理員角色。",
+    "scope_read": "本執行個體的網頁管理為唯讀（ADMIN_WEB_SCOPE=read）。",
+    "local_mode_token": "本機模式：請提供管理權杖（ADMIN_TOKEN）後再進行變更。",
+    "locked": "被 ADMIN_LOCK 鎖定：{{keys}}。",
+    "critical": "關鍵設定永遠不能從網頁變更。",
+    "invalid_params": "參數無效：{{message}}",
+    "confirmation_invalid": "確認已逾期：請再試一次。",
+    "dry_run_unsupported": "此操作無法預覽。",
+    "not_found": "找不到：{{message}}",
+    "conflict": "目前無法執行：{{message}}",
+    "timeout": "操作耗時過長。",
+    "failed": "操作失敗：{{message}}",
+    "too_many_requests": "嘗試次數過多：請稍候。",
+    "demo_read_only": "這是公開示範：管理介面僅供檢視。"
+  },
+  "setup": {
+    "token_invalid": "此初始設定權杖無效（錯誤、已使用或已逾期）：執行 `qd setup.token` 取得新權杖。",
+    "session_invalid": "初始設定工作階段已結束：請提供新的初始設定權杖。",
+    "too_many_attempts": "錯誤權杖過多：請等待十五分鐘。"
+  },
+  "request": {
+    "too_large": "對伺服器來說太大：請求被拒絕（超出其大小限制）。"
+  },
+  "theme": {
+    "not_found": "找不到主題。",
+    "not_owner": "只有其擁有者或管理員可以修改此主題。",
+    "in_use": "此主題仍被測驗使用（{{count}}）：請先為它們更換主題。",
+    "is_default": "這是執行個體的預設主題：請先選擇另一個預設主題。",
+    "invalid_media": "此主題的某個檔案遺失，或其類型與所在位置不符。",
+    "ref_one_of": "請選擇內建主題或主題庫中的主題，不能同時選擇。",
+    "icon_invalid": "此檔案不是可讀取的 SVG 圖示。",
+    "icon_not_square": "圖示必須是正方形（viewBox 的寬高相等）。",
+    "icon_empty": "此圖示未繪製任何形狀。",
+    "icon_too_large": "圖示過大（最大 {{maxKb}} KB）。",
+    "font_invalid": "此檔案不是完整的 WOFF2 字型。",
+    "font_too_large": "字型過大（最大 {{maxMb}} MB）。",
+    "unknown": "此執行個體不認得該套件中的主題：測驗將使用預設主題。",
+    "fallback": "無法使用該套件中主題的某個檔案：測驗將使用其來源主題。",
+    "unknown_icon": "此圖示不在圖示庫中。",
+    "unknown_picture": "此圖片不是 QuizDock 內建的圖片。"
+  },
+  "background": {
+    "image_and_gradient": "背景是圖片或漸層，不能兩者兼有。",
+    "mode_required": "請選擇圖片的排列方式。"
+  },
+  "selection": {
+    "not_found": "找不到選集。",
+    "nothing_playable": "該選集中沒有可示範的測驗。",
+    "too_many_quizzes": "一個選集最多包含 50 個測驗。",
+    "duplicate_quiz": "一個測驗在選集中只能出現一次。",
+    "quiz_not_found": "無法新增該測驗：它既不是你的，也未與你分享。",
+    "nothing_to_save": "這個房間沒有示範過可儲存到選集的測驗。"
+  }
+}

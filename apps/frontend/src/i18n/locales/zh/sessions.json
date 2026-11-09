@@ -1,0 +1,113 @@
+{
+  "status": {
+    "ended": "已结束",
+    "interrupted": "已中断",
+    "archived": "已归档",
+    "lobby": "房间",
+    "in_progress": "进行中"
+  },
+  "duration": {
+    "minutesSeconds": "{{minutes}} 分 {{seconds}} 秒",
+    "seconds": "{{seconds}} 秒"
+  },
+  "list": {
+    "title": "会话历史",
+    "backToEditor": "返回编辑器",
+    "empty": "该测验没有已归档的会话。会话结束时，勾选“归档本测验的结果”即可在此找到。",
+    "capture": "记录",
+    "inRoom_one": "房间 · {{count}} 个测验",
+    "inRoom_other": "房间 · {{count}} 个测验",
+    "pin": "PIN {{pin}}",
+    "thDate": "日期",
+    "thStatus": "状态",
+    "thPlayers": "参与者",
+    "thSuccess": "正确率",
+    "presentIt": "演示此测验"
+  },
+  "detail": {
+    "notFound": "未找到会话。",
+    "fallbackTitle": "会话",
+    "exportCsv": "导出（CSV）",
+    "history": "历史",
+    "statParticipants": "玩家",
+    "statSuccessRate": "总体正确率",
+    "statQuestions": "题目",
+    "questionResultsTitle": "各题结果",
+    "thNumber": "#",
+    "thQuestion": "题目",
+    "thAnswers": "回答",
+    "thSuccessRate": "正确率",
+    "thAvgTime": "平均用时",
+    "participantsTitle": "玩家",
+    "noPersonalTracking": "本次会话未记录任何个人成绩：个人追踪已关闭，仅保留小组的整体结果。",
+    "thRank": "名次",
+    "thNickname": "昵称",
+    "thScore": "分数",
+    "thCorrect": "正确数",
+    "thStreak": "连胜",
+    "csvGlobal": {
+      "rank": "名次",
+      "nickname": "昵称",
+      "score": "分数",
+      "correct": "正确数",
+      "answered": "已答",
+      "maxStreak": "最高连胜",
+      "avgTime": "平均用时（秒）",
+      "filenameFallback": "session"
+    },
+    "room": {
+      "intro_one": "本次会话在一个房间中进行：保留了 {{count}} 个测验，依次进行，参与者只需加入一次。",
+      "intro_other": "本次会话在一个房间中进行：保留了 {{count}} 个测验，依次进行，参与者只需加入一次。",
+      "thisSession": "本次会话",
+      "standingsTitle": "房间排名",
+      "standingsNote": "按房间中已归档的测验累计。",
+      "noPersonalTracking": "没有房间排名：至少有一个会话未对参与者进行个人追踪。",
+      "thQuizzes": "测验",
+      "exportCsv": "导出排名（CSV）",
+      "csvFilename": "room",
+      "defaultName": "{{host}} 的房间"
+    },
+    "notPlayed": "未进行",
+    "statQuestionsPlayed_one": "已进行 {{count}} / {{total}} 题",
+    "statQuestionsPlayed_other": "已进行 {{count}} / {{total}} 题",
+    "statSuccessOf_one": "{{total}} 个回答中 {{count}} 个正确",
+    "statSuccessOf_other": "{{total}} 个回答中 {{count}} 个正确"
+  },
+  "player": {
+    "notFound": "未找到玩家。",
+    "summary": "第 {{rank}} 名 · {{score}} 分 · {{correct}}/{{answered}} 正确",
+    "exportCsv": "导出（CSV）",
+    "session": "会话",
+    "captureUnavailable": "答题详情不可用：本会话未启用完整记录。仅保留汇总结果。",
+    "answersTitle": "回答",
+    "thNumber": "#",
+    "thQuestion": "题目",
+    "thAnswer": "回答",
+    "thCorrect": "正确",
+    "thPoints": "得分",
+    "thTime": "用时",
+    "correctAria": "正确",
+    "incorrectAria": "错误",
+    "noAnswers": "没有记录到回答。",
+    "csvPlayer": {
+      "number": "#",
+      "question": "题目",
+      "answer": "回答",
+      "correct": "正确",
+      "points": "得分",
+      "time": "用时（秒）",
+      "yes": "是",
+      "no": "否",
+      "filenameLabel": "player"
+    }
+  },
+  "gatherings": {
+    "title": "场次",
+    "intro": "按房间查看你玩过的内容：连续进行多个测验的房间占一行，其排名在一个页面中；单独进行的测验直接通往其报告。",
+    "none": "还没有进行过：展示一个测验，结果会出现在这里。",
+    "thRoom": "房间",
+    "thQuizzes": "测验",
+    "alone": "单个测验",
+    "back": "场次"
+  }
+}

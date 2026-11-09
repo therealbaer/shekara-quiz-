@@ -1,0 +1,71 @@
+{
+  "loading": "載入中…",
+  "confirm": "確認",
+  "cancel": "取消",
+  "close": "關閉",
+  "quizStatus": {
+    "draft": "草稿",
+    "ready": "就緒",
+    "archived": "已歸檔"
+  },
+  "markdownEditor": {
+    "visual": "視覺化編輯器",
+    "source": "Markdown",
+    "bold": "粗體",
+    "italic": "斜體",
+    "code": "程式碼",
+    "codeBlock": "程式碼區塊",
+    "bulletList": "無序清單",
+    "orderedList": "有序清單"
+  },
+  "captureConfirm": {
+    "title": "啟用完整作答紀錄？",
+    "description": "將儲存每位參與者的每個答案及其匿稱：這屬於個人資料（GDPR - 請告知參與者並於事後清除）。會話歸檔也會佔用較多的資料庫空間。僅在需要個人追蹤（評量、認證）時使用。",
+    "confirmLabel": "啟用"
+  },
+  "draft": {
+    "restored": "已還原草稿 - 找回了你未儲存的修改。",
+    "discard": "放棄草稿"
+  },
+  "titles": {
+    "login": "登入",
+    "dashboard": "我的測驗",
+    "editor": "編輯器",
+    "preview": "預覽",
+    "feedback": "回饋",
+    "sessions": "歷史",
+    "session": "房間",
+    "player": "參與者",
+    "control": "控制台",
+    "screen": "投影",
+    "join": "加入",
+    "live": "開放的房間",
+    "templates": "範本",
+    "profile": "我的帳號",
+    "template": "範本",
+    "instanceMedia": "實例媒體",
+    "admin": "管理",
+    "setup": "初始設定",
+    "history": "場次",
+    "historyRoom": "房間",
+    "themes": "主題",
+    "theme": "主題"
+  },
+  "demo": {
+    "banner": "公開示範——所有訪客共用一個主持人帳號；每小時清空一次。"
+  },
+  "chromiumOnly": "此頁面專為 Chrome、Edge 或其他 Chromium 瀏覽器設計。在目前的瀏覽器中，影片與音訊的上傳和播放可能無法正常運作。",
+  "play": "播放",
+  "pause": "暫停",
+  "position": "音訊中的位置",
+  "fallback": {
+    "notFoundTitle": "此頁面不存在",
+    "notFoundText": "連結可能已過期，或其指向的內容已被刪除。",
+    "errorTitle": "發生了一些問題",
+    "errorText": "此頁面已停止運作。已儲存的內容是安全的。",
+    "backHome": "返回首頁",
+    "tryAgain": "重試"
+  },
+  "stale": "無法重新讀取：顯示的是上一次讀取的內容。",
+  "retry": "重試"
+}
