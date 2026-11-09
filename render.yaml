@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shekara-quiz
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: pnpm install --frozen-lockfile && pnpm build && (cd apps/backend && npx prisma migrate deploy)
+    startCommand: CLIENT_DIR=apps/frontend/dist node apps/backend/dist/main.js
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_MODE
+        value: none
+      - key: APP_NAME
+        value: Shekara Quiz
+      - key: APP_LOGO_URL
+        value: /branding/logo.png
+      - key: APP_LANG
+        value: ru
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
