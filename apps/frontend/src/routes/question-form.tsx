@@ -158,6 +158,7 @@ interface FormValues {
   mediaPosition: MediaPosition;
   /** Listen first: the timer starts when the media ends. */
   timerAfterMedia: boolean;
+  points: number | null;
   pointsMode: 'standard' | 'double' | 'none' | 'fixed';
   scoring: Scoring;
   /** Empty (null) until the author sets it: a draft may wait for it. */
@@ -201,7 +202,8 @@ function initialValues(q?: QuizDetailDtoQuestionsItem): FormValues {
       waveformSize: WAVEFORM_SIZE_DEFAULT,
       mediaPosition: MEDIA_POSITION_DEFAULT,
       timerAfterMedia: false,
-      pointsMode: 'standard',
+      points: 1,
+      pointsMode: 'fixed',
       scoring: 'standard',
       numericValue: null,
       numericTolerance: 0,
@@ -228,9 +230,10 @@ function initialValues(q?: QuizDetailDtoQuestionsItem): FormValues {
     waveformSize: (q.waveformSize as WaveformSize | undefined) ?? WAVEFORM_SIZE_DEFAULT,
     mediaPosition: (q.mediaPosition as MediaPosition | undefined) ?? MEDIA_POSITION_DEFAULT,
     timerAfterMedia: q.timerAfterMedia ?? false,
+    points: (q as any).points ?? 1,
     // A poll is stored as 'none', which the menu does not offer: the poll's own
     // setting stays out of the form, so a change of type starts from 'standard'.
-    pointsMode: (q.pointsMode === 'none' ? 'standard' : q.pointsMode) as FormValues['pointsMode'],
+    pointsMode: (q.pointsMode === 'none' ? 'fixed' : q.pointsMode) as FormValues['pointsMode'],
     scoring: (q.scoring ?? 'standard') as Scoring,
     numericValue: q.numericValue == null ? null : Number(q.numericValue),
     numericTolerance: q.numericTolerance == null ? null : Number(q.numericTolerance),
@@ -452,6 +455,7 @@ export function QuestionForm({
   // Read on the folded lines (playback, points).
   const audioTarget = useStore(form.store, (s) => s.values.audioTarget);
   const waveformSize = useStore(form.store, (s) => s.values.waveformSize);
+  const points = useStore(form.store, (s) => s.values.points);
   const pointsMode = useStore(form.store, (s) => s.values.pointsMode);
   const scoring = useStore(form.store, (s) => s.values.scoring);
   const multiSelect = useStore(form.store, (s) => s.values.multiSelect);
@@ -1109,6 +1113,7 @@ export function QuestionForm({
           <Disclosure
             title={t('questionForm.pointsLegend')}
             value={[
+              `${points ?? 1} б.`,
               t(`questionForm.pointsMode.${pointsMode}`, { defaultValue: pointsMode }),
               scorings.length > 0
                 ? t(
@@ -1120,6 +1125,24 @@ export function QuestionForm({
               .join(' · ')}
           >
             <div className="grid gap-3 sm:grid-cols-2">
+              <form.Field name="points">
+                {(field) => (
+                  <Label>
+                    Количество баллов за ответ
+                    <Input
+                      type="number"
+                      min={0}
+                      max={10000}
+                      value={field.state.value ?? 1}
+                      onChange={(e) =>
+                        field.handleChange(
+                          e.target.value === '' ? null : Math.max(0, Number(e.target.value)),
+                        )
+                      }
+                    />
+                  </Label>
+                )}
+              </form.Field>
               <form.Field name="pointsMode">
                 {(field) => (
                   <Label>
@@ -1130,9 +1153,9 @@ export function QuestionForm({
                         field.handleChange(e.target.value as FormValues['pointsMode'])
                       }
                     >
+                      <option value="fixed">{t('questionForm.pointsMode.fixed')}</option>
                       <option value="standard">{t('questionForm.pointsMode.standard')}</option>
                       <option value="double">{t('questionForm.pointsMode.double')}</option>
-                      <option value="fixed">{t('questionForm.pointsMode.fixed')}</option>
                     </Select>
                   </Label>
                 )}
@@ -1317,6 +1340,7 @@ function buildPayload(v: FormValues) {
     mediaPosition: v.mediaPosition,
     // Only with a media to wait for; the server also falls back when its length is unknown.
     timerAfterMedia: mediaHasSound(v.media) && v.timerAfterMedia,
+    points: v.type === 'poll' ? null : (v.points != null ? Number(v.points) : 1),
     // 'none' is a poll's: a restored draft may still carry it after a change of type.
     pointsMode:
       v.type === 'poll'
@@ -1574,6 +1598,7 @@ function previewQuestion(v: FormValues): QuizDetailDtoQuestionsItem {
     waveformSize: v.waveformSize,
     mediaPosition: v.mediaPosition,
     timerAfterMedia: p.timerAfterMedia ?? false,
+    points: (p as any).points ?? 1,
     pointsMode: p.pointsMode ?? 'standard',
     scoring: p.scoring ?? 'standard',
     numericValue: v.numericValue == null ? null : String(v.numericValue),

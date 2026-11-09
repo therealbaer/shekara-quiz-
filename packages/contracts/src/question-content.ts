@@ -184,6 +184,7 @@ export const questionContentSchema = z
     // Listen first: the timer starts when the media ends (a known duration is needed).
     timerAfterMedia: z.boolean().default(false),
     pointsMode: z.enum(POINTS_MODES).default('standard'),
+    points: z.number().int().min(0).max(100000).nullable().optional(),
     // Per-type scoring rule (see `SCORING_BY_TYPE`); `standard` everywhere by default.
     scoring: z.enum(SCORINGS).default('standard'),
     numericValue: z.number().optional(),

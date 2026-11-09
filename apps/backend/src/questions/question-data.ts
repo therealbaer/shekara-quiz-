@@ -28,6 +28,7 @@ export function questionData(dto: QuestionContent) {
     timerAfterMedia: dto.timerAfterMedia,
     // Un sondage ne rapporte aucun point (technique §4).
     pointsMode: dto.type === 'poll' ? 'none' : dto.pointsMode,
+    points: dto.type === 'poll' ? null : (dto.points ?? null),
     scoring: dto.scoring,
     // A draft may leave them unset: null, not "unchanged" on an update.
     numericValue: isNumeric ? (dto.numericValue ?? null) : null,

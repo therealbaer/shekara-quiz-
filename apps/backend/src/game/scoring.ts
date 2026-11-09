@@ -243,9 +243,10 @@ export function scoreAnswer(input: ScoreInput): ScoreResult {
   if (credit === 0) {
     return { correct: false, points: 0, newStreak: 0, credit };
   }
-  // `fixed`: full base points whatever the speed; else the usual time weighting.
+  const isCustomScoring = question.points != null;
+  // `fixed` or custom points: full base points whatever the speed; else the usual time weighting.
   const timed =
-    question.pointsMode === PointsMode.Fixed
+    isCustomScoring || question.pointsMode === PointsMode.Fixed
       ? question.basePoints
       : timePoints(question.basePoints, tMs / 1000, question.timeLimitS);
   if (!correct) {
@@ -253,5 +254,6 @@ export function scoreAnswer(input: ScoreInput): ScoreResult {
     return { correct: false, points: Math.round(timed * credit), newStreak: prevStreak, credit };
   }
   const newStreak = prevStreak + 1;
-  return { correct: true, points: timed + streakBonus(newStreak), newStreak, credit };
+  const bonus = isCustomScoring ? 0 : streakBonus(newStreak);
+  return { correct: true, points: timed + bonus, newStreak, credit };
 }

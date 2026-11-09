@@ -61,6 +61,8 @@ export interface SnapshotQuestion {
   textOutline: boolean;
   /** Points de base déjà résolus depuis `pointsMode` (1000 / 2000 / 0 — §5). */
   basePoints: number;
+  /** Explicit points configured for this question (e.g. 1, 3, 5). When present, no speed/streak bonus. */
+  points?: number | null;
   /** `fixed`: full base points, no speed weighting. Absent = standard weighting. */
   pointsMode?: PointsMode;
   /** Per-type scoring rule (`standard` when absent — snapshots from before the field). */

@@ -291,6 +291,7 @@ model Question {
   /// The timer starts when the media ends (listen first, then answer); needs a known duration.
   timerAfterMedia    Boolean         @default(false) @map("timer_after_media")
   pointsMode         PointsMode      @default(standard) @map("points_mode")
+  points             Int?            @map("points")
   scoring            QuestionScoring @default(standard)
   numericValue       Decimal?        @map("numeric_value")
   numericTolerance   Decimal?        @map("numeric_tolerance")

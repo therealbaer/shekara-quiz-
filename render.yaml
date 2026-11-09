@@ -19,6 +19,8 @@ services:
         value: /branding/logo.png
       - key: APP_LANG
         value: ru
+      - key: CLIENT_DIR
+        value: apps/frontend/dist
       - key: MEDIA_DIR
         value: data/media
       - key: STORE_DIR

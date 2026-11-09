@@ -119,7 +119,8 @@ export function QuestionProperties({ question: q }: { question: QuizDetailDtoQue
 
       {q.type !== 'poll' ? (
         <Row label={t('questionForm.pointsLabel')}>
-          {t(`questionForm.pointsMode.${q.pointsMode}`, { defaultValue: q.pointsMode })}
+          {((q as any).points != null ? `${(q as any).points} б. · ` : '') +
+            t(`questionForm.pointsMode.${q.pointsMode}`, { defaultValue: q.pointsMode })}
           {scoringLabel ? (
             <span className="text-muted-foreground block text-xs">
               {t('questionForm.scoringLabel')} : {scoringLabel}

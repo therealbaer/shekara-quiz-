@@ -17,6 +17,7 @@ import { SelectionsModule } from './selections/selections.module';
 import { StoreModule } from './store/store.module';
 import { RedisModule } from './redis/redis.module';
 import { UsersModule } from './users/users.module';
+import { isAbsolute, resolve } from 'node:path';
 import { SETTINGS } from '@quiz-dock/contracts';
 import { settings } from './admin/settings/settings.service';
 import { AdminHttpModule } from './admin/http/admin-http.module';
@@ -28,7 +29,10 @@ import { AdminHttpModule } from './admin/http/admin-http.module';
  * `/api/docs`), `/health`, le WebSocket `/socket.io`, et `/config.js` (contrôleur
  * white-label runtime). En dev, `CLIENT_DIR` est absent → le SPA passe par Vite.
  */
-const clientDir = settings.get(SETTINGS.CLIENT_DIR);
+const clientDirSetting = settings.get(SETTINGS.CLIENT_DIR);
+const clientDir = clientDirSetting
+  ? (isAbsolute(clientDirSetting) ? clientDirSetting : resolve(process.cwd(), clientDirSetting))
+  : null;
 const serveStatic = clientDir
   ? [
       ServeStaticModule.forRoot({
