@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: pnpm install --frozen-lockfile && pnpm build && (cd apps/backend && npx prisma migrate deploy)
+    buildCommand: npm install -g pnpm && pnpm install --frozen-lockfile && pnpm build && (cd apps/backend && npx prisma migrate deploy)
     startCommand: CLIENT_DIR=apps/frontend/dist node apps/backend/dist/main.js
     envVars:
       - key: NODE_VERSION
