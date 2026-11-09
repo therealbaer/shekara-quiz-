@@ -1,0 +1,268 @@
+{
+  "entries": [
+    {
+      "id": "01M6PC7R6KVP80RK2HT2C3SEKN",
+      "title": "Discover China",
+      "description": "Sample quiz — geography, history and culture of China.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.671Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover China",
+        "media": "media/great-wall.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7R73DVKGQK91PTVBK6EG",
+      "title": "Discover France",
+      "description": "Sample quiz — geography, history and culture of France.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 12,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 3,
+      "sharedAt": "2026-11-05T17:31:20.689Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover France",
+        "media": "media/eiffel-night.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7R7Q1K3XK8E8YRXVKX6K",
+      "title": "Discover Germany",
+      "description": "Sample quiz — geography, history and culture of Germany.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.713Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover Germany",
+        "media": "media/brandenburg-gate-night.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7R8BXY05T232BQBQYWNK",
+      "title": "Discover India",
+      "description": "Sample quiz — geography, history and culture of India.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.726Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover India",
+        "media": "media/taj-mahal.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7R8QX7V6CBKN937GZEV7",
+      "title": "Discover Italy",
+      "description": "Sample quiz — geography, history and culture of Italy.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 12,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.737Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover Italy",
+        "media": "media/colosseum.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7R93HDRFR1BQQMDC5TZS",
+      "title": "Discover Japan",
+      "description": "Sample quiz — geography, history and culture of Japan.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.750Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover Japan",
+        "media": "media/mount-fuji.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7R9GAMJAQ3F55CTPQPZ3",
+      "title": "Discover Poland",
+      "description": "Sample quiz — geography, history and culture of Poland.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.761Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover Poland",
+        "media": "media/krakow-square.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7R9WZ8XBT9AZNZJ6NK4M",
+      "title": "Discover Russia",
+      "description": "Sample quiz — geography, history and culture of Russia.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.772Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover Russia",
+        "media": "media/peterhof.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7RA6W0VFBG86AFW4W5GM",
+      "title": "Discover Spain",
+      "description": "Sample quiz — geography, history and culture of Spain.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.785Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover Spain",
+        "media": "media/seville.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7RAJPWXWV1Q81JCC9RD3",
+      "title": "Discover Taiwan",
+      "description": "Sample quiz — geography, history and culture of Taiwan.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 3,
+      "sharedAt": "2026-11-05T17:31:20.798Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover Taiwan",
+        "media": "media/taipei-twilight.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7RB018AKM1C10M1QF0PK",
+      "title": "Discover Türkiye",
+      "description": "Sample quiz — geography, history and culture of Türkiye.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 3,
+      "sharedAt": "2026-11-05T17:31:20.810Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover Türkiye",
+        "media": "media/istanbul.webp",
+        "gradient": null
+      }
+    },
+    {
+      "id": "01M6PC7RBC289D46BQPJZK89TM",
+      "title": "Discover the United Kingdom",
+      "description": "Sample quiz — geography, history and culture of the United Kingdom.",
+      "language": "en",
+      "tags": [],
+      "questionCount": 11,
+      "license": "CC-BY-4.0",
+      "author": {
+        "name": "fchaussin",
+        "subject": "system:samples"
+      },
+      "revision": 2,
+      "sharedAt": "2026-11-05T17:31:20.823Z",
+      "cover": null,
+      "first": {
+        "kind": "slide",
+        "text": "Discover the United Kingdom",
+        "media": "media/westminster-dusk.webp",
+        "gradient": null
+      }
+    }
+  ]
+}

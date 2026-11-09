@@ -1,0 +1,50 @@
+{
+  "discover-china": {
+    "id": "01M6PC7R6KVP80RK2HT2C3SEKN",
+    "revision": 2
+  },
+  "discover-france": {
+    "id": "01M6PC7R73DVKGQK91PTVBK6EG",
+    "revision": 3
+  },
+  "discover-germany": {
+    "id": "01M6PC7R7Q1K3XK8E8YRXVKX6K",
+    "revision": 2
+  },
+  "discover-india": {
+    "id": "01M6PC7R8BXY05T232BQBQYWNK",
+    "revision": 2
+  },
+  "discover-italy": {
+    "id": "01M6PC7R8QX7V6CBKN937GZEV7",
+    "revision": 2
+  },
+  "discover-japan": {
+    "id": "01M6PC7R93HDRFR1BQQMDC5TZS",
+    "revision": 2
+  },
+  "discover-poland": {
+    "id": "01M6PC7R9GAMJAQ3F55CTPQPZ3",
+    "revision": 2
+  },
+  "discover-russia": {
+    "id": "01M6PC7R9WZ8XBT9AZNZJ6NK4M",
+    "revision": 2
+  },
+  "discover-spain": {
+    "id": "01M6PC7RA6W0VFBG86AFW4W5GM",
+    "revision": 2
+  },
+  "discover-taiwan": {
+    "id": "01M6PC7RAJPWXWV1Q81JCC9RD3",
+    "revision": 3
+  },
+  "discover-turkiye": {
+    "id": "01M6PC7RB018AKM1C10M1QF0PK",
+    "revision": 3
+  },
+  "discover-united-kingdom": {
+    "id": "01M6PC7RBC289D46BQPJZK89TM",
+    "revision": 2
+  }
+}

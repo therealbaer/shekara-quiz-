@@ -19,6 +19,10 @@ services:
         value: /branding/logo.png
       - key: APP_LANG
         value: ru
+      - key: MEDIA_DIR
+        value: data/media
+      - key: STORE_DIR
+        value: data/store
       - key: DATABASE_URL
         sync: false
       - key: REDIS_URL
