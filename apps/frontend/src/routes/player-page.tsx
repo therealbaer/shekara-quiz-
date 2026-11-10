@@ -462,7 +462,11 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
           {isMulti ? (
             <Button
               type="button"
-              className={BACKDROP_EDGE}
+              size="lg"
+              className={cn(
+                BACKDROP_EDGE,
+                'w-full max-w-xs mt-3 py-3 text-base font-bold shadow-lg',
+              )}
               disabled={selected.length === 0}
               onClick={() => submit(selected)}
             >
@@ -782,7 +786,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
     return (
       <div
         className={cn(
-          'flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain',
+          'flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain overflow-x-hidden w-full',
           TYPE_BASE.phone,
         )}
       >
@@ -916,7 +920,15 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
         )}
         {/* What was asked and what this participant answered, next to the right answer. */}
         {question && view.reveal ? (
-          question.options?.length && question.type !== 'ordering' ? (
+          question.type === 'image_choice' && question.options?.length ? (
+            <div className="w-full">
+              <ImageChoiceGrid
+                options={question.options}
+                selectedIds={yourAnswer === null ? [] : [yourAnswer].flat().map(String)}
+                correctIds={view.reveal.correctOptionIds}
+              />
+            </div>
+          ) : question.options?.length && question.type !== 'ordering' ? (
             <OptionGrid
               options={question.options}
               selectedIds={yourAnswer === null ? [] : [yourAnswer].flat().map(String)}
@@ -973,13 +985,16 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
       question.type !== 'ordering' &&
       question.type !== 'numeric' &&
       question.type !== 'text_input';
+    const hasMedia = Boolean(
+      question.media?.visual || (question.media?.audio && (question.listenFirst || playsHere)),
+    );
     // Layout en 3 zones, identique d'une question à l'autre (UX first) : le chrono
     // reste en haut, l'énoncé occupe le centre et **défile** s'il est long, la zone
     // de réponse est ancrée en bas (position constante, jamais repoussée hors écran).
     return surface(
       // Fills the viewport under the header: the chrono on top, the prompt centred in
       // the remaining height, the answer zone at the bottom.
-      <section className="mx-auto flex min-h-0 w-full max-w-[24em] flex-1 flex-col gap-[min(0.75em,2dvh)] text-center md:max-w-[36em]">
+      <section className="mx-auto flex min-h-0 w-full max-w-lg md:max-w-2xl flex-1 flex-col gap-2 sm:gap-[min(0.75em,2dvh)] text-center px-1 sm:px-0">
         {clock ? (
           // Pinned on top while the rest scrolls; above an opened picture too.
           <QuestionClockBar
@@ -992,16 +1007,24 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
             )}
           />
         ) : null}
-        <div className="flex min-h-[3em] flex-1 flex-col justify-center-safe gap-[0.75em] overflow-y-auto overscroll-y-contain py-[0.5em] [&>*]:shrink-0">
+        <div
+          className={cn(
+            'flex flex-col gap-1.5 overflow-y-auto overscroll-y-contain py-1 [&>*]:shrink-0',
+            hasMedia
+              ? 'min-h-[3em] flex-1 justify-center-safe py-[0.5em]'
+              : 'shrink-0 items-center justify-start',
+          )}
+        >
           {/* The prompt first, then the picture: a small one in the room (it is big on the
               projection), a tap to open it over the screen (#92). */}
           <Markdown
             role="heading"
             aria-level={1}
-            className="qd-prompt text-[1.5em] font-semibold text-balance"
+            className="qd-prompt text-[clamp(1.15rem,4.5vw,1.5em)] font-semibold text-balance"
           >
             {question.prompt}
           </Markdown>
+          {!hasMedia ? <AnswerRules question={question} /> : null}
           {playsHere ? (
             <QuestionMediaStage
               key={question.questionIndex}
@@ -1034,13 +1057,15 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
         <div
           className={cn(
             'flex min-h-0 w-full flex-col items-center gap-[0.75em] overflow-y-auto overscroll-y-contain pb-[max(0.5em,env(safe-area-inset-bottom))] [&>*]:shrink-0',
+            hasMedia ? '' : 'flex-1 justify-center',
             tiled &&
+              hasMedia &&
               'bg-background sticky bottom-0 pt-[0.5em] pb-[max(0.5em,env(safe-area-inset-bottom))]',
-            tiled && STICKY_ON_BACKDROP,
-            tiled && 'on-backdrop:rounded-t-[0.75em]',
+            tiled && hasMedia && STICKY_ON_BACKDROP,
+            tiled && hasMedia && 'on-backdrop:rounded-t-[0.75em]',
           )}
         >
-          <AnswerRules question={question} />
+          {hasMedia ? <AnswerRules question={question} /> : null}
           {reading ? (
             <OpeningCountdown
               remaining={readingLeft}

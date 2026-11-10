@@ -95,11 +95,16 @@ export function RootLayout() {
           suit exactement les marges de `main` : la marque s'aligne sur le titre
           de la page. Le nom s'efface sous `sm` pour laisser la place à la
           navigation sur un téléphone, et revient dès qu'il y a de la place. */}
-      <header className={cn('qd-header border-b py-3', shell === 'participant' && 'shrink-0')}>
+      <header
+        className={cn(
+          'qd-header border-b',
+          shell === 'participant' ? 'shrink-0 py-2 sm:py-3' : 'py-3',
+        )}
+      >
         <div
           className={
             shell === 'participant'
-              ? 'content-phone flex flex-wrap items-center justify-between gap-3 px-4'
+              ? 'content-phone flex flex-wrap items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4'
               : 'content-shell flex items-center justify-between gap-3 px-6 lg:px-10'
           }
         >

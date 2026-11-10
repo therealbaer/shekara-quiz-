@@ -14,16 +14,21 @@ export function ShapeBadge({
   color,
   shape,
   className,
+  small = false,
 }: {
   color: string;
   shape: string;
   className?: string;
+  small?: boolean;
 }) {
   return (
     <span
       aria-hidden
       className={cn(
-        'inline-flex size-[1.8em] shrink-0 items-center justify-center rounded-[0.3em]',
+        small
+          ? 'inline-flex size-[1.3em] rounded-[0.25em]'
+          : 'inline-flex size-[1.8em] rounded-[0.3em]',
+        'shrink-0 items-center justify-center',
         COLOR_FG[color] ?? 'text-white',
         'shadow-[0_0_0_0.12em_rgb(255_255_255/0.9),0_0.1em_0.5em_rgb(0_0_0/0.55)]',
         COLOR_BG[color] ?? OPTION_BG_FALLBACK,
@@ -33,7 +38,7 @@ export function ShapeBadge({
       <ShapeIcon
         shape={shape}
         slot={color}
-        className="size-[1.1em] drop-shadow-[0_0_0.08em_rgb(0_0_0/0.7)]"
+        className={small ? 'size-[0.85em]' : 'size-[1.1em] drop-shadow-[0_0_0.08em_rgb(0_0_0/0.7)]'}
       />
     </span>
   );
@@ -54,6 +59,7 @@ export function ImageTile({
   color,
   shape,
   state = 'idle',
+  smallBadge = false,
   className,
   children,
 }: {
@@ -63,6 +69,7 @@ export function ImageTile({
   color: string;
   shape: string;
   state?: TileState;
+  smallBadge?: boolean;
   className?: string;
   /** Laid over the picture, bottom right: a count, a tick. */
   children?: ReactNode;
@@ -72,7 +79,7 @@ export function ImageTile({
       data-color={color}
       data-correct={state === 'idle' ? undefined : String(state === 'correct')}
       className={cn(
-        'qd-answer relative w-full overflow-hidden rounded-[0.5em] p-[0.2em] transition-[opacity,box-shadow]',
+        'qd-answer relative w-full overflow-hidden rounded-[0.5em] p-[0.2em] transition-[opacity,box-shadow,transform]',
         COLOR_BG[color] ?? OPTION_BG_FALLBACK,
         // Put forward whatever the page behind: a ring in the success colour, clear of the frame.
         state === 'correct'
@@ -88,9 +95,14 @@ export function ImageTile({
         ) : null}
         {state === 'dim' ? <div aria-hidden className="absolute inset-0 bg-black/65" /> : null}
       </div>
-      <ShapeBadge color={color} shape={shape} className="absolute top-[0.5em] left-[0.5em]" />
+      <ShapeBadge
+        color={color}
+        shape={shape}
+        small={smallBadge}
+        className={smallBadge ? 'absolute top-[0.3em] left-[0.3em]' : 'absolute top-[0.5em] left-[0.5em]'}
+      />
       {children ? (
-        <div className="absolute right-[0.5em] bottom-[0.5em] flex items-center gap-[0.3em]">
+        <div className="absolute right-[0.4em] bottom-[0.4em] flex items-center gap-[0.3em]">
           {children}
         </div>
       ) : null}
@@ -163,6 +175,7 @@ export function ImageChoiceGrid({
   const count = options.length;
   const cols = imageGridColumns(count);
   const width = screenFitWidth(count);
+  const isMany = count > 6;
   const colClass =
     count <= 4
       ? 'grid-cols-2'
@@ -179,7 +192,7 @@ export function ImageChoiceGrid({
       className={cn('qd-answers grid', colClass, fit === 'width' && 'w-full')}
       data-layout="images"
       style={{
-        gap: `${GAP_EM}em`,
+        gap: fit === 'width' && isMany ? '0.4em' : `${GAP_EM}em`,
         ...(fit === 'screen'
           ? { width, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }
           : {}),
@@ -199,8 +212,10 @@ export function ImageChoiceGrid({
             color={o.color}
             shape={o.shape}
             state={state}
+            smallBadge={isMany}
             className={cn(
-              picked && 'outline-foreground outline-[0.25em] outline-offset-[0.15em] outline',
+              picked &&
+                'ring-primary ring-4 ring-offset-2 ring-offset-background shadow-lg scale-[1.02] z-10',
               highlightIds?.includes(o.id) &&
                 'outline-success outline-[0.2em] outline-offset-[0.15em] outline',
             )}
@@ -214,6 +229,13 @@ export function ImageChoiceGrid({
               <span
                 aria-hidden
                 className="bg-success inline-flex size-[1.6em] items-center justify-center rounded-full text-[1.1em] text-white"
+              >
+                ✓
+              </span>
+            ) : picked ? (
+              <span
+                aria-hidden
+                className="bg-primary text-primary-foreground inline-flex size-[1.5em] items-center justify-center rounded-full text-[1em] font-bold shadow-md ring-2 ring-background"
               >
                 ✓
               </span>

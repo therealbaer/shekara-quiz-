@@ -807,7 +807,7 @@ export function SlideView({ slide }: { slide: SlideShowPayload }) {
       // No explicit height: a flex parent stretches it (`h-full` would opt out of stretching).
       className="qd-slide w-full flex-1"
     >
-      <article className="flex w-full flex-1 flex-col justify-center gap-[1.5em] p-[2em]">
+      <article className="flex w-full flex-1 flex-col justify-center gap-[1em] sm:gap-[1.5em] px-4 py-6 sm:p-[2em] max-w-full overflow-x-hidden">
         {blocks.map((b) =>
           b.type === 'columns' ? (
             <div
@@ -868,7 +868,7 @@ function SlideBlockView({ block }: { block: SlideLeafBlock }) {
       return block.level === 1 ? (
         <h1
           className={cn(
-            'text-[3em] leading-tight font-bold text-balance',
+            'text-[clamp(1.4rem,6vw,3em)] leading-tight font-bold text-balance break-words hyphens-auto max-w-full overflow-hidden',
             TEXT_ALIGN[block.align ?? 'center'],
           )}
         >
@@ -877,7 +877,7 @@ function SlideBlockView({ block }: { block: SlideLeafBlock }) {
       ) : (
         <h2
           className={cn(
-            'text-[2em] leading-snug font-semibold text-balance',
+            'text-[clamp(1.15rem,4.5vw,2em)] leading-snug font-semibold text-balance break-words hyphens-auto max-w-full overflow-hidden',
             TEXT_ALIGN[block.align ?? 'center'],
           )}
         >
@@ -888,7 +888,7 @@ function SlideBlockView({ block }: { block: SlideLeafBlock }) {
       return (
         <Markdown
           className={cn(
-            'w-full leading-relaxed',
+            'w-full leading-relaxed break-words hyphens-auto max-w-full',
             TEXT_ALIGN[block.align ?? 'center'],
             TEXT_SIZE[block.size ?? 'medium'],
           )}
