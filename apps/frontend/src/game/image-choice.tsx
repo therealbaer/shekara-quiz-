@@ -1,5 +1,5 @@
 import { type PublicOption, TILE_RATIO } from '@quiz-dock/contracts';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { ShapeIcon } from '@/components/shape-icon';
 import { COLOR_BG, COLOR_FG, OPTION_BG_FALLBACK } from '@/lib/option-style';
 import { cn } from '@/lib/utils';
@@ -60,6 +60,7 @@ export function ImageTile({
   shape,
   state = 'idle',
   smallBadge = false,
+  square = false,
   className,
   children,
 }: {
@@ -70,10 +71,23 @@ export function ImageTile({
   shape: string;
   state?: TileState;
   smallBadge?: boolean;
+  /** Phone portrait grids (<= 4 choices): square 1:1 tiles give clearer portraits and balanced mobile screen fill. */
+  square?: boolean;
   className?: string;
   /** Laid over the picture, bottom right: a count, a tick. */
   children?: ReactNode;
 }) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [portrait, setPortrait] = useState(false);
+  const syncAspect = (img: HTMLImageElement | null) => {
+    if (!img || img.naturalWidth <= 0) return;
+    setPortrait(img.naturalHeight > img.naturalWidth * 1.05);
+  };
+  useEffect(() => {
+    setPortrait(false);
+    const img = imgRef.current;
+    if (img?.complete) syncAspect(img);
+  }, [src]);
   return (
     <div
       data-color={color}
@@ -87,11 +101,23 @@ export function ImageTile({
           : BACKDROP_EDGE,
         className,
       )}
-      style={{ aspectRatio: TILE_RATIO }}
+      style={{ aspectRatio: square ? 1 : TILE_RATIO }}
     >
-      <div className="bg-muted relative size-full overflow-hidden rounded-[0.35em]">
+      <div
+        className={cn(
+          'relative size-full overflow-hidden rounded-[0.35em]',
+          portrait ? 'bg-neutral-950/75' : 'bg-muted',
+        )}
+      >
         {src ? (
-          <img src={src} alt={alt} className="size-full object-cover" draggable={false} />
+          <img
+            ref={imgRef}
+            src={src}
+            alt={alt}
+            onLoad={(e) => syncAspect(e.currentTarget)}
+            className={cn('size-full', portrait ? 'object-contain' : 'object-cover')}
+            draggable={false}
+          />
         ) : null}
         {state === 'dim' ? <div aria-hidden className="absolute inset-0 bg-black/65" /> : null}
       </div>
@@ -213,6 +239,7 @@ export function ImageChoiceGrid({
             shape={o.shape}
             state={state}
             smallBadge={isMany}
+            square={fit === 'width' && count <= 4}
             className={cn(
               picked &&
                 'ring-primary ring-4 ring-offset-2 ring-offset-background shadow-lg scale-[1.02] z-10',
@@ -266,7 +293,7 @@ export function ImageChoiceGrid({
       })}
     </ul>
   );
-  if (fit === 'width') return <div className={cn('w-full', className)}>{grid}</div>;
+  if (fit === 'width') return <div className={cn('w-full p-1.5', className)}>{grid}</div>;
   return (
     <div
       className={cn('flex min-h-0 w-full items-center justify-center', className)}

@@ -105,7 +105,7 @@ export function RootLayout() {
           className={
             shell === 'participant'
               ? 'content-phone flex flex-wrap items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4'
-              : 'content-shell flex items-center justify-between gap-3 px-6 lg:px-10'
+              : 'content-shell flex items-center justify-between gap-3 px-3 sm:px-6 lg:px-10'
           }
         >
           {shell === 'participant' ? (
@@ -171,7 +171,7 @@ export function RootLayout() {
                 'flex min-h-0 flex-1 flex-col',
                 routeId === '/join' ? 'overflow-y-auto overscroll-y-contain' : 'overflow-hidden',
               )
-            : 'content-shell flex-1 px-6 py-6 lg:px-10',
+            : 'content-shell flex-1 px-3 py-4 sm:px-6 sm:py-6 lg:px-10',
         )}
       >
         <Outlet />

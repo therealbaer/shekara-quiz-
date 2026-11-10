@@ -12,7 +12,7 @@ import type {
   SlideTextSize,
 } from '@quiz-dock/contracts';
 import { TILE_RATIO, fillSlideBlocks } from '@quiz-dock/contracts';
-import { type ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { usePodiumMotion, useRevealMotion, useStandingsMotion } from './motion/primitives';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -79,6 +79,7 @@ export function OptionGrid({
   disabled,
   counts,
   layout = 'tiles',
+  responsiveStack = false,
 }: {
   options: PublicOption[];
   onPick?: (optionId: string) => void;
@@ -100,6 +101,8 @@ export function OptionGrid({
   counts?: Record<string, number>;
   /** `tiles`: the coloured tiles. `list` (a participant's reveal): the answers one under the other. */
   layout?: 'tiles' | 'list';
+  /** Phone view: stack long text options into 1 column under `sm`. */
+  responsiveStack?: boolean;
 }) {
   if (layout === 'list') {
     return (
@@ -108,10 +111,16 @@ export function OptionGrid({
   }
   const many = options.length > 4;
   const long = options.some((o) => (o.text ?? '').length > OPTION_TILE_MAX_CHARS);
+  const stackMobile = responsiveStack && options.some((o) => (o.text ?? '').length > 35);
   const gauges = counts && correctIds;
   const total = gauges ? Object.values(counts).reduce((a, b) => a + b, 0) : 0;
   return (
-    <div className={cn('qd-answers', ANSWER_GRID)}>
+    <div
+      className={cn(
+        'qd-answers',
+        stackMobile ? 'grid w-full grid-cols-1 gap-[0.6em] sm:grid-cols-2' : ANSWER_GRID,
+      )}
+    >
       {options.map((o, i) => {
         const isCorrect = correctIds?.includes(o.id);
         const isPicked = selectedIds?.includes(o.id) ?? false;
@@ -131,12 +140,16 @@ export function OptionGrid({
             data-correct={correctIds ? String(!!isCorrect) : undefined}
             data-picked={isPicked || undefined}
             className={cn(
-              'qd-answer flex items-center gap-[0.6em] rounded-[0.75em] px-[0.9em] py-[0.45em] text-left leading-[1em] font-semibold shadow transition [text-shadow:none]',
+              'qd-answer flex items-center gap-[0.6em] rounded-[0.75em] px-[0.9em] py-[0.55em] text-left leading-[1.2em] font-semibold shadow transition [text-shadow:none]',
               COLOR_FG[o.color] ?? 'text-white',
               // Five answers and more: lower tiles, so four rows still leave room above.
               many ? 'min-h-[2.6em]' : 'min-h-[3.25em]',
               long ? 'text-[0.95em]' : many ? 'text-[1em]' : 'text-[1.125em]',
-              lastOdd(i, options.length),
+              !stackMobile && lastOdd(i, options.length),
+              stackMobile &&
+                options.length % 2 === 1 &&
+                i === options.length - 1 &&
+                'sm:col-span-2 sm:w-[calc(50%-0.3em)] sm:justify-self-center',
               COLOR_BG[o.color] ?? OPTION_BG_FALLBACK,
               onPick && !disabled && 'hover:brightness-110 active:scale-[0.98] cursor-pointer',
               // Greyed, not see-through: a faded tile would melt into a background.
@@ -787,7 +800,14 @@ export function AnswerExplanation({
  * max-width, the projected screen is a slide, not a document. Optional
  * full-cover background with light/dark text and a subtitle-like outline.
  */
-export function SlideView({ slide }: { slide: SlideShowPayload }) {
+export function SlideView({
+  slide,
+  zoomable = false,
+}: {
+  slide: SlideShowPayload;
+  /** Phone view: stack columns, fit full images cleanly and let taps zoom slide pictures. */
+  zoomable?: boolean;
+}) {
   const playback = useContext(SlidePlaybackContext);
   // The room's variables, filled here (the quiz's came filled from the server).
   const variables = useContext(SlideVariablesContext);
@@ -800,6 +820,7 @@ export function SlideView({ slide }: { slide: SlideShowPayload }) {
   return (
     <Surface
       background={slide.background ?? themed?.background}
+      portraitFit="banner"
       // A video behind the content (#125), played as the screen's playback says.
       backdrop={video ? <SlideVideoLayer video={video} /> : null}
       textTone={themed?.textTone ?? slide.textTone}
@@ -807,24 +828,33 @@ export function SlideView({ slide }: { slide: SlideShowPayload }) {
       // No explicit height: a flex parent stretches it (`h-full` would opt out of stretching).
       className="qd-slide w-full flex-1"
     >
-      <article className="flex w-full flex-1 flex-col justify-center gap-[1em] sm:gap-[1.5em] px-4 py-6 sm:p-[2em] max-w-full overflow-x-hidden">
+      <article className="flex w-full max-w-full flex-1 flex-col justify-center gap-[1em] overflow-x-hidden px-4 py-5 sm:gap-[1.5em] sm:p-[2em]">
         {blocks.map((b) =>
           b.type === 'columns' ? (
             <div
               key={b.id}
-              className="grid items-start gap-[2em]"
-              style={{ gridTemplateColumns: columnsTemplate(b.columns.length, b.ratio) }}
+              className={cn(
+                'grid items-start',
+                zoomable
+                  ? 'grid-cols-1 gap-[1.25em] sm:grid-cols-[var(--slide-cols)] sm:gap-[2em]'
+                  : 'gap-[2em]',
+              )}
+              style={
+                zoomable
+                  ? ({ '--slide-cols': columnsTemplate(b.columns.length, b.ratio) } as CSSProperties)
+                  : { gridTemplateColumns: columnsTemplate(b.columns.length, b.ratio) }
+              }
             >
               {b.columns.map((col, i) => (
                 <div key={i} className="flex min-w-0 flex-col gap-[1em]">
                   {col.map((leaf) => (
-                    <SlideBlockView key={leaf.id} block={leaf} />
+                    <SlideBlockView key={leaf.id} block={leaf} zoomable={zoomable} />
                   ))}
                 </div>
               ))}
             </div>
           ) : (
-            <SlideBlockView key={b.id} block={b} />
+            <SlideBlockView key={b.id} block={b} zoomable={zoomable} />
           ),
         )}
         {/* Its sound (#125), under the content: drawn at its size, hidden by default. */}
@@ -862,13 +892,26 @@ const IMAGE_WIDTH: Record<SlideImageSize, string> = {
   full: 'w-full',
 };
 
-function SlideBlockView({ block }: { block: SlideLeafBlock }) {
+const IMAGE_WIDTH_MOBILE: Record<SlideImageSize, string> = {
+  small: 'w-1/2 sm:w-1/3',
+  medium: 'w-3/4 sm:w-1/2',
+  large: 'w-full sm:w-3/4',
+  full: 'w-full',
+};
+
+function SlideBlockView({
+  block,
+  zoomable = false,
+}: {
+  block: SlideLeafBlock;
+  zoomable?: boolean;
+}) {
   switch (block.type) {
     case 'heading':
       return block.level === 1 ? (
         <h1
           className={cn(
-            'text-[clamp(1.4rem,6vw,3em)] leading-tight font-bold text-balance break-words hyphens-auto max-w-full overflow-hidden',
+            'text-[clamp(1.6rem,6.5vw,3em)] leading-tight font-bold text-balance break-words hyphens-auto max-w-full overflow-hidden',
             TEXT_ALIGN[block.align ?? 'center'],
           )}
         >
@@ -896,18 +939,28 @@ function SlideBlockView({ block }: { block: SlideLeafBlock }) {
           {block.md}
         </Markdown>
       );
-    case 'image':
-      return (
+    case 'image': {
+      const src = block.url ?? mediaUrl(block.mediaId);
+      const img = (
         <img
-          src={block.url ?? mediaUrl(block.mediaId)}
+          src={src}
           alt=""
           className={cn(
-            'max-h-[18em] rounded-[0.5em] object-contain',
-            IMAGE_WIDTH[block.size],
+            zoomable ? 'max-h-[55dvh] sm:max-h-[18em]' : 'max-h-[18em]',
+            'rounded-[0.5em] object-contain',
+            zoomable ? IMAGE_WIDTH_MOBILE[block.size] : IMAGE_WIDTH[block.size],
             block.align === 'center' ? 'mx-auto' : block.align === 'right' ? 'ml-auto' : 'mr-auto',
           )}
         />
       );
+      return zoomable ? (
+        <ZoomableImage src={src} alt="" className="w-full">
+          {img}
+        </ZoomableImage>
+      ) : (
+        img
+      );
+    }
   }
 }
 

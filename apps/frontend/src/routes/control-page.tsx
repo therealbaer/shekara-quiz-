@@ -1178,7 +1178,7 @@ function HostConsole({
  */
 function ActionBar({ status, primary }: { status?: React.ReactNode; primary?: React.ReactNode }) {
   return (
-    <div className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky bottom-0 z-10 -mx-6 mt-auto flex flex-wrap items-center gap-3 border-t px-6 py-3 backdrop-blur lg:-mx-10 lg:px-10">
+    <div className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky bottom-0 z-10 -mx-3 mt-auto flex flex-wrap items-center gap-3 border-t px-3 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
       <div className="text-muted-foreground flex min-w-0 flex-1 items-center gap-3 text-sm">
         {status}
       </div>

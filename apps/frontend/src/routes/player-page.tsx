@@ -455,23 +455,28 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
             // distance: a phone has the room for them, and they are the answers.
             <ImageChoiceGrid options={opts} onPick={onPick} selectedIds={selected} />
           ) : remote ? (
-            <OptionGrid options={opts} onPick={onPick} selectedIds={selected} />
+            <OptionGrid options={opts} onPick={onPick} selectedIds={selected} responsiveStack />
           ) : (
             <OptionTiles options={opts} onPick={onPick} selectedIds={selected} />
           )}
           {isMulti ? (
-            <Button
-              type="button"
-              size="lg"
+            <div
               className={cn(
-                BACKDROP_EDGE,
-                'w-full max-w-xs mt-3 py-3 text-base font-bold shadow-lg',
+                'bg-background/90 sticky bottom-0 z-20 mt-1 flex w-full flex-col items-center pt-2 pb-1 backdrop-blur-sm',
+                STICKY_ON_BACKDROP,
+                'on-backdrop:rounded-t-[0.75em]',
               )}
-              disabled={selected.length === 0}
-              onClick={() => submit(selected)}
             >
-              {t('player.submitAnswer')}
-            </Button>
+              <Button
+                type="button"
+                size="lg"
+                className={cn(BACKDROP_EDGE, 'w-full max-w-xs py-3 text-base font-bold shadow-lg')}
+                disabled={selected.length === 0}
+                onClick={() => submit(selected)}
+              >
+                {t('player.submitAnswer')}
+              </Button>
+            </div>
           ) : null}
         </>
       );
@@ -618,7 +623,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
           {participantBar}
           <StepEnter
             stepKey={stepKey}
-            className="flex min-h-0 flex-1 flex-col px-4 py-[min(1rem,3dvh)]"
+            className="flex min-h-0 flex-1 flex-col px-3 py-2 sm:px-4 sm:py-[min(1rem,3dvh)]"
           >
             {children}
           </StepEnter>
@@ -676,7 +681,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
         </div>
         <div className="flex flex-col items-center gap-3">
           <Avatar name={avatarPreview} size={88} />
-          <div className="flex items-center gap-2 py-1">
+          <div className="flex flex-wrap items-center justify-center gap-2 py-1">
             {SHEKARA_AVATARS.map((av, idx) => {
               const selected = getAvatarIndex(avatarPreview) === idx;
               return (
@@ -758,7 +763,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
     return (
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="content-phone">{participantBar}</div>
-        <div className="flex min-h-0 flex-1 flex-col px-2 py-4">
+        <div className="flex min-h-0 flex-1 flex-col bg-neutral-950/95 px-2 py-3">
           <FittedStage className="rounded-lg border">
             <ScreenSurface
               pin={pin}
@@ -805,7 +810,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
           }}
         >
           <RoomVariables view={view} pin={pin}>
-            <SlideView key={slide.slideIndex} slide={slide} />
+            <SlideView key={slide.slideIndex} slide={slide} zoomable />
           </RoomVariables>
         </SlidePlaybackContext.Provider>
       </div>
@@ -1012,7 +1017,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
             'flex flex-col gap-1.5 overflow-y-auto overscroll-y-contain py-1 [&>*]:shrink-0',
             hasMedia
               ? 'min-h-[3em] flex-1 justify-center-safe py-[0.5em]'
-              : 'shrink-0 items-center justify-start',
+              : 'max-h-[36dvh] shrink-0 items-center justify-start',
           )}
         >
           {/* The prompt first, then the picture: a small one in the room (it is big on the
@@ -1020,7 +1025,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
           <Markdown
             role="heading"
             aria-level={1}
-            className="qd-prompt text-[clamp(1.15rem,4.5vw,1.5em)] font-semibold text-balance"
+            className="qd-prompt text-[clamp(1.1rem,4.3vw,1.45em)] font-semibold text-balance"
           >
             {question.prompt}
           </Markdown>
@@ -1056,8 +1061,8 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
         </div>
         <div
           className={cn(
-            'flex min-h-0 w-full flex-col items-center gap-[0.75em] overflow-y-auto overscroll-y-contain pb-[max(0.5em,env(safe-area-inset-bottom))] [&>*]:shrink-0',
-            hasMedia ? '' : 'flex-1 justify-center',
+            'flex min-h-0 w-full flex-col items-center overflow-y-auto overscroll-y-contain pb-[max(0.5em,env(safe-area-inset-bottom))]',
+            hasMedia ? '' : 'flex-1',
             tiled &&
               hasMedia &&
               'bg-background sticky bottom-0 pt-[0.5em] pb-[max(0.5em,env(safe-area-inset-bottom))]',
@@ -1065,33 +1070,35 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
             tiled && hasMedia && 'on-backdrop:rounded-t-[0.75em]',
           )}
         >
-          {hasMedia ? <AnswerRules question={question} /> : null}
-          {reading ? (
-            <OpeningCountdown
-              remaining={readingLeft}
-              label={question.listenFirst ? t('player.listenFirst') : t('player.readQuestion')}
-              paused={view.paused}
-            />
-          ) : lost ? (
-            <p role="alert" className="text-destructive text-[1.1em] font-semibold">
-              {t(`player.answerRefused.${refusal}`)}
-            </p>
-          ) : done && view.answerPending ? (
-            <p role="status" className="text-[1.1em] font-semibold">
-              {t('player.answerPending')}
-            </p>
-          ) : done ? (
-            <p className="text-[1.25em] font-semibold">{t('player.answerSaved')}</p>
-          ) : (
-            <>
-              {refusal === 'early' ? (
-                <p role="alert" className="text-muted-foreground">
-                  {t('player.answerRefused.early')}
-                </p>
-              ) : null}
-              {renderAnswerInput()}
-            </>
-          )}
+          <div className="my-auto flex w-full flex-col items-center gap-[0.75em] py-1 [&>*]:shrink-0">
+            {hasMedia ? <AnswerRules question={question} /> : null}
+            {reading ? (
+              <OpeningCountdown
+                remaining={readingLeft}
+                label={question.listenFirst ? t('player.listenFirst') : t('player.readQuestion')}
+                paused={view.paused}
+              />
+            ) : lost ? (
+              <p role="alert" className="text-destructive text-[1.1em] font-semibold">
+                {t(`player.answerRefused.${refusal}`)}
+              </p>
+            ) : done && view.answerPending ? (
+              <p role="status" className="text-[1.1em] font-semibold">
+                {t('player.answerPending')}
+              </p>
+            ) : done ? (
+              <p className="text-[1.25em] font-semibold">{t('player.answerSaved')}</p>
+            ) : (
+              <>
+                {refusal === 'early' ? (
+                  <p role="alert" className="text-muted-foreground">
+                    {t('player.answerRefused.early')}
+                  </p>
+                ) : null}
+                {renderAnswerInput()}
+              </>
+            )}
+          </div>
         </div>
       </section>,
     );
@@ -1113,7 +1120,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
         <p className="text-muted-foreground text-sm">
           {t('player.inRoom', { room: roomLabel(t, view.roomName, view.hostName) })}
         </p>
-        <div className="flex items-center gap-2 my-1">
+        <div className="flex flex-wrap items-center justify-center gap-2 my-1">
           {SHEKARA_AVATARS.map((av, idx) => {
             const selected = getAvatarIndex(avatarPreview) === idx;
             return (
