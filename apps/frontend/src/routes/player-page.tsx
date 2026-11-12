@@ -453,7 +453,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
           {question.type === 'image_choice' ? (
             // The pictures themselves, in the projection's order, in the room as at a
             // distance: a phone has the room for them, and they are the answers.
-            <ImageChoiceGrid options={opts} onPick={onPick} selectedIds={selected} />
+            <ImageChoiceGrid options={opts} onPick={onPick} selectedIds={selected} zoomable />
           ) : remote ? (
             <OptionGrid options={opts} onPick={onPick} selectedIds={selected} responsiveStack />
           ) : (
@@ -462,11 +462,16 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
           {isMulti ? (
             <div
               className={cn(
-                'bg-background/90 sticky bottom-0 z-20 mt-1 flex w-full flex-col items-center pt-2 pb-1 backdrop-blur-sm',
+                'bg-background/90 sticky bottom-0 z-20 mt-1 flex w-full flex-col items-center gap-1 pt-2 pb-1 backdrop-blur-sm',
                 STICKY_ON_BACKDROP,
                 'on-backdrop:rounded-t-[0.75em]',
               )}
             >
+              {opts.length > 6 && selected.length > 0 ? (
+                <span className="bg-primary/15 text-primary inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums">
+                  ✓ {selected.length}
+                </span>
+              ) : null}
               <Button
                 type="button"
                 size="lg"

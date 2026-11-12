@@ -12,6 +12,7 @@ import type {
   SlideTextSize,
 } from '@quiz-dock/contracts';
 import { TILE_RATIO, fillSlideBlocks } from '@quiz-dock/contracts';
+import { MoveHorizontal, X, ZoomIn } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { usePodiumMotion, useRevealMotion, useStandingsMotion } from './motion/primitives';
 import { createPortal } from 'react-dom';
@@ -575,21 +576,30 @@ export function QuestionMedia({
 /**
  * A picture that opens over the whole screen on a tap and closes on the next
  * (or Escape). The page's clock stays above it: time keeps running.
+ * Ultra-wide panoramic strips scroll horizontally on phones instead of shrinking
+ * into an unreadable sliver.
  */
 export function ZoomableImage({
   src,
   alt,
   children,
+  wideStrip = false,
   className,
 }: {
   src: string;
   alt: string;
   /** The picture as it sits in the page. */
   children: ReactNode;
+  wideStrip?: boolean;
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [detectedWide, setDetectedWide] = useState(false);
   const overlay = useRef<HTMLDivElement>(null);
+  const isWide = wideStrip || detectedWide;
+  useEffect(() => {
+    setDetectedWide(false);
+  }, [src]);
   useEffect(() => {
     if (!open) return;
     overlay.current?.focus();
@@ -616,7 +626,48 @@ export function ZoomableImage({
               onClick={() => setOpen(false)}
               className="fixed inset-0 z-40 flex cursor-zoom-out items-center justify-center bg-black/90 p-[1em] outline-none"
             >
-              <img src={src} alt={alt} className="max-h-full max-w-full object-contain" />
+              <button
+                type="button"
+                aria-label="Close"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpen(false);
+                }}
+                className="absolute top-4 right-4 z-10 flex size-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 active:scale-95"
+              >
+                <X className="size-5" aria-hidden />
+              </button>
+              {isWide ? (
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full touch-pan-x overflow-x-auto overscroll-x-contain py-2"
+                >
+                  <img
+                    src={src}
+                    alt={alt}
+                    onClick={() => setOpen(false)}
+                    onLoad={(e) => {
+                      const img = e.currentTarget;
+                      if (img.naturalHeight > 0 && img.naturalWidth / img.naturalHeight >= 1.9) {
+                        setDetectedWide(true);
+                      }
+                    }}
+                    className="h-[54dvh] min-h-[260px] w-auto max-w-none cursor-zoom-out rounded-lg object-contain sm:mx-auto sm:h-auto sm:max-h-[85dvh] sm:max-w-full"
+                  />
+                </div>
+              ) : (
+                <img
+                  src={src}
+                  alt={alt}
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    if (img.naturalHeight > 0 && img.naturalWidth / img.naturalHeight >= 1.9) {
+                      setDetectedWide(true);
+                    }
+                  }}
+                  className="max-h-full max-w-full object-contain"
+                />
+              )}
             </div>,
             document.body,
           )
@@ -893,11 +944,107 @@ const IMAGE_WIDTH: Record<SlideImageSize, string> = {
 };
 
 const IMAGE_WIDTH_MOBILE: Record<SlideImageSize, string> = {
-  small: 'w-1/2 sm:w-1/3',
-  medium: 'w-3/4 sm:w-1/2',
+  small: 'w-2/3 sm:w-1/3',
+  medium: 'w-11/12 sm:w-1/2',
   large: 'w-full sm:w-3/4',
   full: 'w-full',
 };
+
+const IMAGE_WIDTH_SM: Record<SlideImageSize, string> = {
+  small: 'sm:w-1/3',
+  medium: 'sm:w-1/2',
+  large: 'sm:w-3/4',
+  full: 'sm:w-full',
+};
+
+/**
+ * Renders a slide image. On phones (`zoomable`), ultra-wide panoramic strips
+ * (such as side-by-side face lineups) scroll horizontally at readable height
+ * instead of shrinking to an unreadable thin ribbon.
+ */
+function SlideImageBlock({
+  src,
+  size,
+  align,
+  zoomable,
+}: {
+  src: string;
+  size: SlideImageSize;
+  align: SlideTextAlign;
+  zoomable: boolean;
+}) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [wideStrip, setWideStrip] = useState(false);
+  const syncAspect = (img: HTMLImageElement | null) => {
+    if (!img || img.naturalHeight <= 0) return;
+    setWideStrip(img.naturalWidth / img.naturalHeight >= 1.9);
+  };
+  useEffect(() => {
+    setWideStrip(false);
+    const img = imgRef.current;
+    if (img?.complete) syncAspect(img);
+  }, [src]);
+
+  if (!zoomable) {
+    return (
+      <img
+        src={src}
+        alt=""
+        className={cn(
+          'max-h-[18em] rounded-[0.5em] object-contain',
+          IMAGE_WIDTH[size],
+          align === 'center' ? 'mx-auto' : align === 'right' ? 'ml-auto' : 'mr-auto',
+        )}
+      />
+    );
+  }
+
+  if (wideStrip) {
+    return (
+      <div className="w-full">
+        <div className="w-full touch-pan-x overflow-x-auto overscroll-x-contain rounded-[0.5em] pb-1">
+          <ZoomableImage src={src} alt="" wideStrip className="w-max max-w-none sm:w-full sm:max-w-full">
+            <img
+              ref={imgRef}
+              src={src}
+              alt=""
+              onLoad={(e) => syncAspect(e.currentTarget)}
+              className={cn(
+                'h-[34dvh] min-h-[210px] max-h-[300px] w-auto max-w-none rounded-[0.5em] object-contain sm:h-auto sm:max-h-[18em]',
+                IMAGE_WIDTH_SM[size],
+                align === 'center' ? 'sm:mx-auto' : align === 'right' ? 'sm:ml-auto' : 'sm:mr-auto',
+              )}
+            />
+          </ZoomableImage>
+        </div>
+        <div
+          aria-hidden
+          className="text-muted-foreground mt-1.5 flex items-center justify-center gap-2 text-xs sm:hidden"
+        >
+          <MoveHorizontal className="size-4" />
+          <span>·</span>
+          <ZoomIn className="size-3.5" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <ZoomableImage src={src} alt="" className="w-full">
+      <img
+        ref={imgRef}
+        src={src}
+        alt=""
+        onLoad={(e) => syncAspect(e.currentTarget)}
+        className={cn(
+          'max-h-[55dvh] rounded-[0.5em] object-contain sm:max-h-[18em]',
+          IMAGE_WIDTH_MOBILE[size],
+          align === 'center' ? 'mx-auto' : align === 'right' ? 'ml-auto' : 'mr-auto',
+        )}
+      />
+    </ZoomableImage>
+  );
+}
 
 function SlideBlockView({
   block,
@@ -939,28 +1086,15 @@ function SlideBlockView({
           {block.md}
         </Markdown>
       );
-    case 'image': {
-      const src = block.url ?? mediaUrl(block.mediaId);
-      const img = (
-        <img
-          src={src}
-          alt=""
-          className={cn(
-            zoomable ? 'max-h-[55dvh] sm:max-h-[18em]' : 'max-h-[18em]',
-            'rounded-[0.5em] object-contain',
-            zoomable ? IMAGE_WIDTH_MOBILE[block.size] : IMAGE_WIDTH[block.size],
-            block.align === 'center' ? 'mx-auto' : block.align === 'right' ? 'ml-auto' : 'mr-auto',
-          )}
+    case 'image':
+      return (
+        <SlideImageBlock
+          src={block.url ?? mediaUrl(block.mediaId)}
+          size={block.size}
+          align={block.align}
+          zoomable={zoomable}
         />
       );
-      return zoomable ? (
-        <ZoomableImage src={src} alt="" className="w-full">
-          {img}
-        </ZoomableImage>
-      ) : (
-        img
-      );
-    }
   }
 }
 

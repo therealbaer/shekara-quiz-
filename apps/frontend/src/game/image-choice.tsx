@@ -1,7 +1,10 @@
 import { type PublicOption, TILE_RATIO } from '@quiz-dock/contracts';
+import { Check, X, ZoomIn } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ShapeIcon } from '@/components/shape-icon';
 import { COLOR_BG, COLOR_FG, OPTION_BG_FALLBACK } from '@/lib/option-style';
+import { useEscape } from '@/lib/shortcuts';
 import { cn } from '@/lib/utils';
 import { BACKDROP_EDGE } from './surface';
 
@@ -61,6 +64,8 @@ export function ImageTile({
   state = 'idle',
   smallBadge = false,
   square = false,
+  adaptivePortrait = false,
+  compactFrame = false,
   className,
   children,
 }: {
@@ -73,6 +78,10 @@ export function ImageTile({
   smallBadge?: boolean;
   /** Phone portrait grids (<= 4 choices): square 1:1 tiles give clearer portraits and balanced mobile screen fill. */
   square?: boolean;
+  /** Phone width grids (> 4 choices): let portrait photos adopt a 4:5 frame instead of squeezing inside 4:3 dark bars. */
+  adaptivePortrait?: boolean;
+  /** Tighter coloured bezel on crowded phone grids so faces keep maximum width. */
+  compactFrame?: boolean;
   className?: string;
   /** Laid over the picture, bottom right: a count, a tick. */
   children?: ReactNode;
@@ -93,7 +102,8 @@ export function ImageTile({
       data-color={color}
       data-correct={state === 'idle' ? undefined : String(state === 'correct')}
       className={cn(
-        'qd-answer relative w-full overflow-hidden rounded-[0.5em] p-[0.2em] transition-[opacity,box-shadow,transform]',
+        'qd-answer relative w-full overflow-hidden rounded-[0.5em] transition-[opacity,box-shadow,transform]',
+        compactFrame ? 'p-[0.14em]' : 'p-[0.2em]',
         COLOR_BG[color] ?? OPTION_BG_FALLBACK,
         // Put forward whatever the page behind: a ring in the success colour, clear of the frame.
         state === 'correct'
@@ -101,7 +111,9 @@ export function ImageTile({
           : BACKDROP_EDGE,
         className,
       )}
-      style={{ aspectRatio: square ? 1 : TILE_RATIO }}
+      style={{
+        aspectRatio: square ? 1 : portrait && adaptivePortrait ? 0.8 : TILE_RATIO,
+      }}
     >
       <div
         className={cn(
@@ -185,6 +197,7 @@ export function ImageChoiceGrid({
   highlightIds,
   onPick,
   disabled,
+  zoomable = false,
   className,
 }: {
   options: PublicOption[];
@@ -196,8 +209,12 @@ export function ImageChoiceGrid({
   selectedIds?: string[];
   onPick?: (optionId: string) => void;
   disabled?: boolean;
+  /** Shows a corner zoom button on tiles so players on small phones can inspect faces full-screen. */
+  zoomable?: boolean;
   className?: string;
 }) {
+  const [zoomed, setZoomed] = useState<PublicOption | null>(null);
+  useEscape(() => setZoomed(null), zoomed !== null);
   const count = options.length;
   const cols = imageGridColumns(count);
   const width = screenFitWidth(count);
@@ -207,18 +224,16 @@ export function ImageChoiceGrid({
       ? 'grid-cols-2'
       : count <= 6
         ? 'grid-cols-2 sm:grid-cols-3'
-        : count <= 8
+        : count <= 12
           ? 'grid-cols-2 sm:grid-cols-4'
-          : count <= 12
-            ? 'grid-cols-3 sm:grid-cols-4'
-            : 'grid-cols-3 sm:grid-cols-5';
+          : 'grid-cols-2 sm:grid-cols-5';
 
   const grid = (
     <ul
       className={cn('qd-answers grid', colClass, fit === 'width' && 'w-full')}
       data-layout="images"
       style={{
-        gap: fit === 'width' && isMany ? '0.4em' : `${GAP_EM}em`,
+        gap: fit === 'width' && isMany ? '0.45em' : `${GAP_EM}em`,
         ...(fit === 'screen'
           ? { width, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }
           : {}),
@@ -240,6 +255,8 @@ export function ImageChoiceGrid({
             state={state}
             smallBadge={isMany}
             square={fit === 'width' && count <= 4}
+            adaptivePortrait={fit === 'width'}
+            compactFrame={fit === 'width' && isMany}
             className={cn(
               picked &&
                 'ring-primary ring-4 ring-offset-2 ring-offset-background shadow-lg scale-[1.02] z-10',
@@ -270,7 +287,7 @@ export function ImageChoiceGrid({
           </ImageTile>
         );
         return (
-          <li key={o.id}>
+          <li key={o.id} className="relative">
             {onPick ? (
               <button
                 type="button"
@@ -288,18 +305,86 @@ export function ImageChoiceGrid({
             ) : (
               tile
             )}
+            {zoomable && o.media?.url ? (
+              <button
+                type="button"
+                aria-label="Zoom"
+                onClick={() => setZoomed(o)}
+                className="absolute top-[0.35em] right-[0.35em] z-20 flex size-7 items-center justify-center rounded-full bg-black/65 text-white shadow ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-black/85 active:scale-95"
+              >
+                <ZoomIn className="size-3.5" aria-hidden />
+              </button>
+            ) : null}
           </li>
         );
       })}
     </ul>
   );
-  if (fit === 'width') return <div className={cn('w-full p-1.5', className)}>{grid}</div>;
+  const zoomPicked = zoomed ? (selectedIds?.includes(zoomed.id) ?? false) : false;
+  const zoomModal =
+    zoomed && zoomed.media?.url
+      ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={zoomed.media.alt ?? ''}
+            onClick={() => setZoomed(null)}
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-black/90 p-4 outline-none"
+          >
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setZoomed(null)}
+              className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 active:scale-95"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+            <img
+              src={zoomed.media.url}
+              alt={zoomed.media.alt ?? ''}
+              className="max-h-[76dvh] max-w-full cursor-zoom-out rounded-xl object-contain shadow-2xl"
+            />
+            {onPick && !disabled ? (
+              <button
+                type="button"
+                aria-pressed={zoomPicked}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPick(zoomed.id);
+                }}
+                className={cn(
+                  'flex items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-lg ring-2 transition active:scale-95',
+                  zoomPicked
+                    ? 'bg-primary ring-white'
+                    : cn(COLOR_BG[zoomed.color] ?? OPTION_BG_FALLBACK, 'ring-white/60'),
+                )}
+              >
+                <ShapeBadge color={zoomed.color} shape={zoomed.shape} small />
+                <Check
+                  className={cn('size-5 transition-opacity', zoomPicked ? 'opacity-100' : 'opacity-45')}
+                  aria-hidden
+                />
+              </button>
+            ) : null}
+          </div>,
+          document.body,
+        )
+      : null;
+  if (fit === 'width') {
+    return (
+      <div className={cn('w-full p-1', className)}>
+        {grid}
+        {zoomModal}
+      </div>
+    );
+  }
   return (
     <div
       className={cn('flex min-h-0 w-full items-center justify-center', className)}
       style={{ containerType: 'size' }}
     >
       {grid}
+      {zoomModal}
     </div>
   );
 }
